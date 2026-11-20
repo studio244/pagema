@@ -5,38 +5,91 @@ import { sendPreregistrationEmail } from '@/lib/notify.functions';
 import { DICTS, type Lang } from '@/lib/i18n';
 import { COVERAGE_CITIES } from '@/lib/catalog';
 import type { AgencyOffering } from '@/lib/agencies';
+import { trackFunnel } from '@/lib/funnel-tracking';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { EMAIL_RE, type FieldErrors, FieldError, REQUEST_STEPS, RequestConfirmation, StepIndicator, WIZARD_COPY, usePersistedAnswers, useStartTracking } from '@/components/request/wizard';
 
+type Answers = { step: number; offering: string; city: string; need: string; name: string; phone: string; email: string };
+const selectClass = 'mt-1 h-9 w-full rounded-md border border-input bg-background px-3';
+
+/** Quote request on an agency page, in 3 steps; saved as a pending opportunity that Page.ma qualifies. */
 export function AgencyRequestForm({lang, offerings, sourceAgency, defaultOffering, defaultCity='Marrakech'}: {lang: Lang; offerings: AgencyOffering[]; sourceAgency?: string; defaultOffering?: string; defaultCity?: string}) {
   const t = DICTS[lang].form;
-  const [status,setStatus] = useState('idle');
-  const notify = useServerFn(sendPreregistrationEmail);
+  const w = WIZARD_COPY[lang];
   const ar = lang==='ar';
+  const initial: Answers = {step:1, offering: defaultOffering ?? offerings[0]?.slug ?? '', city: defaultCity, need:'', name:'', phone:'', email:''};
+  const {values:v, set, clear} = usePersistedAnswers<Answers>(`pagema-agency-request-${sourceAgency ?? 'directory'}`, initial);
+  const [consent,setConsent] = useState(false);
+  const [errors,setErrors] = useState<FieldErrors>({});
+  const [status,setStatus] = useState<'idle'|'sending'|'done'|'error'>('idle');
+  const [sent,setSent] = useState<{service:string;city:string;need:string;phone:string;email:string}|null>(null);
+  const notify = useServerFn(sendPreregistrationEmail);
+  const start = useStartTracking(lang);
+  const step = Math.min(Math.max(v.step,1),REQUEST_STEPS);
+  const offering = offerings.find(o=>o.slug===v.offering);
+  const offeringLabel = offering ? (ar?offering.label_ar:offering.label_fr) : v.offering;
+  const ctx = {lang, category: v.offering || null, city: v.city || null};
+
+  const validate = (n:number) => {
+    const e: FieldErrors = {};
+    if(n===1 && !offering) e.offering = w.required.service;
+    if(n===2 && !v.city) e.city = w.required.city;
+    if(n===3){
+      if(v.need.trim().length<10) e.need = w.required.need;
+      if(!v.name.trim()) e.name = w.required.name;
+      if(v.phone.replace(/[^\d]/g,'').length<6) e.phone = w.required.phone;
+      if(!EMAIL_RE.test(v.email.trim())) e.email = w.required.email;
+      if(!consent) e.consent = w.required.consent;
+    }
+    return e;
+  };
+
+  async function submit(ev: React.FormEvent) {
+    ev.preventDefault();
+    const e = validate(step); setErrors(e);
+    if(Object.keys(e).length) return;
+    if(step<REQUEST_STEPS){ trackFunnel('step_complete',{...ctx, step}); set('step',step+1); return; }
+    setStatus('sending');
+    const id = crypto.randomUUID();
+    const payload = {id, full_name:v.name.trim(), phone:v.phone.trim(), email:v.email.trim(), city:v.city, offering_slug:v.offering, need_details:v.need.trim(), source_agency:sourceAgency??null, consent:true, consent_at:new Date().toISOString()};
+    const {error} = await supabase.from('agency_opportunities').insert(payload);
+    if(error){ console.error('Agency request failed', error.message); setStatus('error'); return; }
+    trackFunnel('step_complete',{...ctx, step:3});
+    trackFunnel('submit_request',ctx);
+    setSent({service:offeringLabel, city:DICTS[lang].cityLabels[v.city]??v.city, need:payload.need_details, phone:payload.phone, email:payload.email});
+    setStatus('done'); clear(initial); setConsent(false);
+    try {
+      await notify({data:{profile:'client',fullName:payload.full_name,phone:payload.phone,email:payload.email,city:payload.city,category:offering?.category ?? 'Assurance',needDetails:`${payload.offering_slug} — ${payload.need_details}`,source:`Demande annuaire ${id}`}});
+    } catch (emailError) {
+      // Saved already: no error shown, to avoid duplicate requests.
+      console.error('Notification email failed', emailError);
+    }
+  }
+
   return <section id="demande-devis" className="mt-10 scroll-mt-24 border-t border-ink/20 pt-8">
     <h2 className="font-display text-2xl">{ar?'طلب عرض سعر عبر Page.ma':'Demander un devis via Page.ma'}</h2>
     <ol className="my-5 grid gap-3 text-sm text-ink-soft sm:grid-cols-4">
       {(ar?['تصف حاجتك','يتحقق Page.ma من الطلب','اختيار الوكالات المتوافقة','إرسال الفرصة إلى ثلاث وكالات كحد أقصى']:['Vous décrivez votre besoin','Page.ma qualifie la demande','Sélection des agences compatibles','Transmission à trois agences maximum']).map((s,i)=><li key={s}>{i+1}. {s}</li>)}
     </ol>
-    {status==='done'?<p role="status" className="py-8 text-ink">{ar?'تم تسجيل طلبك. سيتواصل معك Page.ma لتأهيله قبل اختيار الوكالات المناسبة.':'Votre demande est enregistrée. Page.ma vous contactera pour la qualifier avant de sélectionner les agences compatibles.'}</p>:<form className="grid gap-4 sm:grid-cols-2" onSubmit={async e=>{
-      e.preventDefault(); setStatus('sending'); const f=new FormData(e.currentTarget);
-      const value=(k:string)=>String(f.get(k)??'').trim();
-      const id=crypto.randomUUID();
-      const payload={id,full_name:value('name'),phone:value('phone'),email:value('email'),city:value('city'),offering_slug:value('offering'),need_details:value('need'),source_agency:sourceAgency??null};
-      const {error}=await supabase.from('agency_opportunities').insert(payload);
-      if(error){setStatus('error');return;}
-      setStatus('done');
-      try {await notify({data:{profile:'client',fullName:payload.full_name,phone:payload.phone,email:payload.email,city:payload.city,category:'Assurance',needDetails:`${payload.offering_slug} — ${payload.need_details}`,source:`Demande annuaire ${id}`}});} catch {console.warn('Notification indisponible, demande enregistrée');}
-    }}>
-      <label className="text-sm">{t.yourName}<Input name="name" required maxLength={120}/></label>
-      <label className="text-sm">{t.phone}<Input name="phone" type="tel" dir="ltr" required minLength={6} maxLength={40}/></label>
-      <label className="text-sm">{t.email}<Input name="email" type="email" dir="ltr" required maxLength={160}/></label>
-      <label className="text-sm">{t.city}<select name="city" defaultValue={defaultCity} className="mt-1 h-9 w-full rounded-md border border-input bg-background px-3" required>{COVERAGE_CITIES.map(c=><option key={c} value={c}>{DICTS[lang].cityLabels[c]??c}</option>)}</select></label>
-      <label className="text-sm sm:col-span-2">{ar?'نوع التأمين':'Prestation d’assurance'}<select name="offering" defaultValue={defaultOffering} required className="mt-1 h-9 w-full rounded-md border border-input bg-background px-3">{offerings.map(o=><option key={o.slug} value={o.slug}>{ar?o.label_ar:o.label_fr}</option>)}</select></label>
-      <label className="text-sm sm:col-span-2">{ar?'تفاصيل حاجتك':'Décrivez votre besoin'}<Textarea name="need" required minLength={10} maxLength={2000} rows={4}/></label>
-      <Button type="submit" disabled={status==='sending'} className="h-auto whitespace-normal py-3 sm:col-span-2">{status==='sending'?t.sending:ar?'إرسال طلبي':'Envoyer ma demande'}</Button>
-      {status==='error'&&<p role="alert" className="text-destructive sm:col-span-2">{t.error}</p>}
+    {status==='done' && sent ? <RequestConfirmation copy={w} summary={sent} contact={sent} className="py-4 text-ink" onReset={()=>{setSent(null);setStatus('idle');}}/> :
+    <form className="grid gap-4" noValidate onSubmit={submit} onFocusCapture={()=>start({category:v.offering||null, city:v.city||null})}>
+      <StepIndicator step={step} copy={w} className="text-ink-soft"/>
+      {step===1 && <label className="text-sm">{ar?'نوع التأمين':'Prestation d’assurance'}<select value={v.offering} onChange={e=>set('offering',e.target.value)} aria-invalid={!!errors.offering} className={selectClass}>{offerings.map(o=><option key={o.slug} value={o.slug}>{ar?o.label_ar:o.label_fr}</option>)}</select><FieldError id="agency-offering-err" message={errors.offering}/></label>}
+      {step===2 && <label className="text-sm">{t.city}<select value={v.city} onChange={e=>set('city',e.target.value)} aria-invalid={!!errors.city} className={selectClass}><option value="" disabled>{t.cityPh}</option>{COVERAGE_CITIES.map(c=><option key={c} value={c}>{DICTS[lang].cityLabels[c]??c}</option>)}</select><FieldError id="agency-city-err" message={errors.city}/></label>}
+      {step===3 && <div className="grid gap-4 sm:grid-cols-2">
+        <label className="text-sm sm:col-span-2">{ar?'تفاصيل حاجتك':'Décrivez votre besoin'}<Textarea value={v.need} onChange={e=>set('need',e.target.value)} aria-invalid={!!errors.need} maxLength={2000} rows={4}/><FieldError id="agency-need-err" message={errors.need}/></label>
+        <label className="text-sm sm:col-span-2">{t.yourName}<Input value={v.name} onChange={e=>set('name',e.target.value)} aria-invalid={!!errors.name} autoComplete="name" maxLength={120}/><FieldError id="agency-name-err" message={errors.name}/></label>
+        <label className="text-sm">{t.phone}<Input value={v.phone} onChange={e=>set('phone',e.target.value)} aria-invalid={!!errors.phone} type="tel" dir="ltr" autoComplete="tel" maxLength={40}/><FieldError id="agency-phone-err" message={errors.phone}/></label>
+        <label className="text-sm">{t.email}<Input value={v.email} onChange={e=>set('email',e.target.value)} aria-invalid={!!errors.email} type="email" dir="ltr" autoComplete="email" maxLength={160}/><FieldError id="agency-email-err" message={errors.email}/></label>
+        <div className="sm:col-span-2"><label className="flex items-start gap-2 text-sm leading-relaxed"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0" checked={consent} onChange={e=>setConsent(e.target.checked)} aria-invalid={!!errors.consent}/><span>{w.consent}</span></label><FieldError id="agency-consent-err" message={errors.consent}/></div>
+      </div>}
+      <div className="flex gap-3">
+        {step>1 && <Button type="button" variant="outline" className="h-auto py-3" onClick={()=>{setErrors({});set('step',step-1);}}>{w.back}</Button>}
+        <Button type="submit" disabled={status==='sending'} className="h-auto flex-1 whitespace-normal py-3">{step<REQUEST_STEPS?w.next:status==='sending'?t.sending:ar?'إرسال طلبي':'Envoyer ma demande'}</Button>
+      </div>
+      {status==='error'&&<p role="alert" className="text-destructive">{w.submitError}</p>}
     </form>}
   </section>;
 }

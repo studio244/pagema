@@ -193,7 +193,7 @@ function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-ink/75" aria-hidden="true" />
 
-      <div className="max-w-5xl mx-auto px-5 py-20 lg:py-24 text-center text-paper">
+      <div className="max-w-5xl mx-auto px-5 py-10 sm:py-20 lg:py-24 text-center text-paper">
         <p className="drop mb-6">
           <span className="inline-block border-2 border-paper bg-terra px-3 py-1.5 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-paper shadow-[4px_4px_0_var(--ink)]">
             {t.hero.kicker}
@@ -206,20 +206,26 @@ function Hero() {
           {t.hero.subtitle}
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 drop [animation-delay:240ms]">
+        <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 drop [animation-delay:240ms]">
           <a
             href="#section-prestataire"
             className="inline-flex items-center justify-center w-full sm:w-auto bg-terra text-paper border-2 border-paper font-display text-xl leading-none tracking-tight px-8 py-4 lift"
           >
-            {t.cta}
+            {t.hero.proCta}
           </a>
           <a
             href="#section-client"
-            className="inline-flex items-center justify-center w-full sm:w-auto bg-paper text-ink border-2 border-paper font-display text-xl leading-none tracking-tight px-8 py-4 lift hover:bg-paper-deep"
+            className="order-first sm:order-none inline-flex items-center justify-center w-full sm:w-auto bg-paper text-ink border-2 border-paper font-display text-xl leading-none tracking-tight px-8 py-4 lift hover:bg-paper-deep"
           >
             {t.hero.secondary}
           </a>
         </div>
+        <a
+          href={lang === "ar" ? "/ar/pro" : "/pro"}
+          className="mt-4 inline-block text-sm text-paper underline underline-offset-4 hover:text-paper/80"
+        >
+          {t.hero.proLink}
+        </a>
 
         <div className="mt-10 mx-auto max-w-2xl rotate-[-1deg] border-2 border-paper bg-paper text-ink p-4 sm:p-5 text-start shadow-[6px_6px_0_var(--terra)] drop [animation-delay:300ms]">
           <span className="inline-flex items-center font-mono text-[10px] leading-none uppercase tracking-[0.18em] bg-terra text-paper px-2 py-1">

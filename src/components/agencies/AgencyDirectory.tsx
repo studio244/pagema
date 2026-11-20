@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { trackFunnel } from "@/lib/funnel-tracking";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { DICTS, type Lang } from "@/lib/i18n";
@@ -33,6 +35,9 @@ export default function AgencyDirectory({
   const label = (c: string) => DICTS[lang].categoryLabels[c] ?? c;
   const listPath = lang === "ar" ? "/ar/services" : "/services";
   const navigate=useNavigate();
+  useEffect(() => {
+    trackFunnel("view_service", { lang, category: filters.offering ?? service ?? null, city: filters.city ?? null });
+  }, [lang, service, filters.offering, filters.city]);
   const shown = agencies.filter(a=>(!service || a.services.includes(service)) && (!filters.city || a.city===filters.city || a.coverage_cities?.includes(filters.city)) && (!filters.offering || a.offering_slugs?.includes(filters.offering)) && (!filters.audience || offerings.some(o=>o.audience===filters.audience && a.offering_slugs?.includes(o.slug))));
   const countFor = (c: string) => agencies.filter((a) => a.services.includes(c)).length;
   const switchPath = agencyPath(lang === "ar" ? "fr" : "ar");

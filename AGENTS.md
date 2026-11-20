@@ -27,3 +27,4 @@
 - Keep Bun registry concurrency limited in bunfig.toml to reduce shared-cache throttling without changing dependency versions or supply-chain safeguards.
 - Agency profiles reuse /services/$slug; detailed offerings use relational links and coverage cities for compatibility, preserving existing category values.
 - Directory management uses authenticated server functions plus admin-only RLS; public requests stay pending until manual qualification, with database-locked selections capped at three and no credit or subscription operations.
+- Client journey analytics go through `trackFunnel` (src/lib/funnel-tracking.ts) into the insert-only `funnel_events` table plus dataLayer, with no personal data; client request forms share the 3-step wizard in src/components/request and record consent with a timestamp.

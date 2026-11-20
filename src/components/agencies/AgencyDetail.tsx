@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { trackFunnel } from "@/lib/funnel-tracking";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Globe, MapPin, MessageSquareText, Phone, UsersRound } from "lucide-react";
 import { SiteBreadcrumb } from "@/components/site/SiteBreadcrumb";
@@ -42,7 +43,11 @@ export default function AgencyDetail({
 }) {
   const copy = AGENCIES_COPY[lang];
   const [contacts, setContacts] = useState(initialContacts);
+  useEffect(() => {
+    trackFunnel("view_provider", { lang, category: agency.services?.[0] ?? null, city: agency.city ?? null });
+  }, [agency.slug, lang]);
   const onContact = (channel: ContactChannel) => {
+    trackFunnel("contact_provider", { lang, category: agency.services?.[0] ?? null, city: agency.city ?? null });
     if (trackAgencyContact(agency.slug, channel)) setContacts((n) => n + 1);
   };
   const label = (c: string) => DICTS[lang].categoryLabels[c] ?? c;
@@ -314,7 +319,7 @@ function ContactCard({
       <div className="mt-4 space-y-3">
         {agency.offering_slugs?.length ? <Button asChild className="h-auto w-full whitespace-normal py-3"><a href="#demande-devis">{lang==='ar'?'طلب عرض سعر':'Demander un devis'}</a></Button> : null}
         {agency.email && <p className="break-all text-sm"><a href={`mailto:${agency.email}`} dir="ltr">{agency.email}</a></p>}
-        {agency.trade_name && agency.phone && <Button asChild variant="outline" className="h-auto w-full whitespace-normal py-3"><a href={`tel:${agency.phone.replace(/[^\d+]/g,'')}`}>{lang==='ar'?'التواصل مع الوكالة':"Contacter l'agence"}</a></Button>}
+        {agency.trade_name && agency.phone && <Button asChild variant="outline" className="h-auto w-full whitespace-normal py-3"><a href={`tel:${agency.phone.replace(/[^\d+]/g,'')}`} onClick={() => onContact("phone")}>{lang==='ar'?'التواصل مع الوكالة':"Contacter l'agence"}</a></Button>}
         {agency.phone && (
           <a
             href={`tel:${agency.phone.replace(/[^\d+]/g, "")}`}

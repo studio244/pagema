@@ -6,6 +6,7 @@ import { OTHER, OTHER_MAX_LENGTH, OTHER_TEXT, withOther } from "@/lib/other-serv
 import { CATEGORIES, COVERAGE_CITIES, INVESTMENT, REAL_ESTATE } from "@/lib/catalog";
 import stampAsset from "@/assets/pagema-app-icon.png";
 import { FORM_SKINS, type FormSkinName } from "@/components/form-skin";
+import { ClientRequestForm } from "@/components/request/ClientRequestForm";
 
 const STAMP_URL = stampAsset;
 
@@ -35,8 +36,20 @@ const AUTO_BUDGETS = ["Jusqu'à 250 crédits", "Jusqu'à 750 crédits", "Jusqu'�
 
 export type Profile = "client" | "prestataire";
 
+type FormProps = {
+  profile: Profile;
+  defaultCity?: string;
+  defaultCategory?: string;
+  skin?: FormSkinName;
+  source?: string;
+};
+
 /** Pre-registration form (client or provider), shared by the homepage and /annuaire. Needs a LangContext provider. */
-export function PreregistrationForm({
+export function PreregistrationForm(props: FormProps) {
+  return props.profile === "client" ? <ClientRequestForm {...props} /> : <ProviderPreregistrationForm {...props} />;
+}
+
+function ProviderPreregistrationForm({
   profile,
   source,
   skin = "zine",
@@ -164,9 +177,8 @@ export function PreregistrationForm({
         },
       });
     } catch (emailError) {
-      console.error(emailError);
-      setStatus("error");
-      return;
+      // The row is saved: showing an error would only cause duplicate submissions.
+      console.error("Notification email failed", emailError);
     }
 
     resetForm();

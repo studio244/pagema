@@ -7,11 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.17"
-  }
   public: {
     Tables: {
       agencies: {
@@ -205,6 +200,8 @@ export type Database = {
       agency_opportunities: {
         Row: {
           city: string
+          consent: boolean
+          consent_at: string | null
           created_at: string
           email: string
           full_name: string
@@ -218,6 +215,8 @@ export type Database = {
         }
         Insert: {
           city: string
+          consent?: boolean
+          consent_at?: string | null
           created_at?: string
           email: string
           full_name: string
@@ -231,6 +230,8 @@ export type Database = {
         }
         Update: {
           city?: string
+          consent?: boolean
+          consent_at?: string | null
           created_at?: string
           email?: string
           full_name?: string
@@ -295,11 +296,49 @@ export type Database = {
           },
         ]
       }
+      funnel_events: {
+        Row: {
+          category: string | null
+          city: string | null
+          created_at: string
+          event: string
+          id: string
+          lang: string | null
+          path: string | null
+          session_id: string
+          step: number | null
+        }
+        Insert: {
+          category?: string | null
+          city?: string | null
+          created_at?: string
+          event: string
+          id?: string
+          lang?: string | null
+          path?: string | null
+          session_id: string
+          step?: number | null
+        }
+        Update: {
+          category?: string | null
+          city?: string | null
+          created_at?: string
+          event?: string
+          id?: string
+          lang?: string | null
+          path?: string | null
+          session_id?: string
+          step?: number | null
+        }
+        Relationships: []
+      }
       preregistrations: {
         Row: {
           category: string
           city: string
           company_name: string | null
+          consent: boolean
+          consent_at: string | null
           created_at: string
           email: string
           full_name: string
@@ -315,6 +354,8 @@ export type Database = {
           category: string
           city: string
           company_name?: string | null
+          consent?: boolean
+          consent_at?: string | null
           created_at?: string
           email: string
           full_name: string
@@ -330,6 +371,8 @@ export type Database = {
           category?: string
           city?: string
           company_name?: string | null
+          consent?: boolean
+          consent_at?: string | null
           created_at?: string
           email?: string
           full_name?: string
@@ -548,3 +591,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+
