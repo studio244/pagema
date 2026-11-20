@@ -54,3 +54,4 @@
 - [x] Vérifier les filtres, le préremplissage et les clics dans les deux langues, sur téléphone et ordinateur ; demander la publication de cette page et du bouton du parcours personnalisé.
 - [x] Quick wins batch 1/4 (client journey): funnel tracking, hero buttons, 3-step client forms with CNDP consent, confirmation
 - [ ] Wire contact_lead, view_credit_balance, track_lead_status (need the provider back-office, not built yet)
+- [x] Quick wins batch 2/4: directory métier+ville filters, uniform cards/profiles, quote form on every agency, empty-state request

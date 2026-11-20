@@ -25,6 +25,7 @@ import { AgenciesLayout, AgencyBadges, AgencyLogo, AgencyProCta } from "./Agenci
 import { agencyOfferingImage, agencyServiceImage } from "./agency-image";
 import { FrequentlyAskedQuestions } from "@/components/faq/FrequentlyAskedQuestions";
 import { AgencyRequestForm } from './AgencyRequestForm';
+import { AgencyFacts } from './AgencyFacts';
 import type { AgencyOffering } from '@/lib/agencies';
 import { Button } from '@/components/ui/button';
 
@@ -44,10 +45,16 @@ export default function AgencyDetail({
   const copy = AGENCIES_COPY[lang];
   const [contacts, setContacts] = useState(initialContacts);
   useEffect(() => {
+    // Once per agency per tab session, even if the page remounts (e.g. hash navigation).
+    try {
+      const k = `pagema-viewed-${agency.slug}`;
+      if (window.sessionStorage.getItem(k)) return;
+      window.sessionStorage.setItem(k, "1");
+    } catch { /* storage unavailable */ }
     trackFunnel("view_provider", { lang, category: agency.services?.[0] ?? null, city: agency.city ?? null });
   }, [agency.slug, lang]);
   const onContact = (channel: ContactChannel) => {
-    trackFunnel("contact_provider", { lang, category: agency.services?.[0] ?? null, city: agency.city ?? null });
+    trackFunnel("contact_provider", { lang, channel, category: agency.services?.[0] ?? null, city: agency.city ?? null });
     if (trackAgencyContact(agency.slug, channel)) setContacts((n) => n + 1);
   };
   const label = (c: string) => DICTS[lang].categoryLabels[c] ?? c;
@@ -77,13 +84,8 @@ export default function AgencyDetail({
             </h1>
             {agency.trade_name && <p className="mt-2" dir="ltr">{agency.trade_name}</p>}
             {agency.activity_fr && <p className="mt-2 text-sm text-ink-soft">{lang==='ar'?agency.activity_ar:agency.activity_fr}</p>}
-            {city && (
-              <p className="mt-2 inline-flex items-center gap-1.5 text-ink-soft">
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-                {city}
-              </p>
-            )}
             {summary && <p className="mt-3 max-w-2xl text-lg leading-relaxed">{summary}</p>}
+            <div className="mt-4"><AgencyFacts agency={agency} lang={lang} contacts={contacts} quoteOnPage /></div>
           </div>
         </header>
 
@@ -166,7 +168,7 @@ export default function AgencyDetail({
                         decoding="async"
                         className="block aspect-[16/9] w-full object-cover"
                       />
-                      <p className="px-4 py-3">{offeringCatalog.some(o => o.label_fr===offering || o.label_ar===offering) ? <Link to={listPath} search={{service:'Assurance', ...((offeringCatalog.find(o => o.label_fr===offering || o.label_ar===offering)?.slug) ? {offering:offeringCatalog.find(o => o.label_fr===offering || o.label_ar===offering)?.slug ?? ''} : {})}} className="underline underline-offset-4">{offering}</Link> : offering}</p>
+                      <p className="px-4 py-3">{(() => { const o = offeringCatalog.find(x => x.label_fr===offering || x.label_ar===offering); return o ? <Link to={listPath} search={{service:o.category, offering:o.slug}} className="underline underline-offset-4">{offering}</Link> : offering; })()}</p>
                     </li>
                   ))}
                 </ul>
@@ -202,7 +204,7 @@ export default function AgencyDetail({
 
           <ContactCard agency={agency} lang={lang} copy={copy} onContact={onContact} />
         </div>
-        {agency.offering_slugs?.length ? <AgencyRequestForm lang={lang} sourceAgency={agency.slug} defaultCity={agency.city??'Marrakech'} offerings={offeringCatalog.filter(o=>agency.offering_slugs?.includes(o.slug))}/> : null}
+        <AgencyRequestForm lang={lang} sourceAgency={agency.slug} defaultCity={agency.city??'Marrakech'} services={agency.services} offerings={offeringCatalog.filter(o=>agency.offering_slugs?.includes(o.slug))}/>
       </div>
 
       <FrequentlyAskedQuestions lang={lang} variant="agency" />
@@ -317,8 +319,8 @@ function ContactCard({
       )}
 
       <div className="mt-4 space-y-3">
-        {agency.offering_slugs?.length ? <Button asChild className="h-auto w-full whitespace-normal py-3"><a href="#demande-devis">{lang==='ar'?'طلب عرض سعر':'Demander un devis'}</a></Button> : null}
-        {agency.email && <p className="break-all text-sm"><a href={`mailto:${agency.email}`} dir="ltr">{agency.email}</a></p>}
+        <Button asChild className="h-auto w-full whitespace-normal py-3"><a href="#demande-devis">{lang==='ar'?'اطلب عرض سعر':'Demander un devis'}</a></Button>
+        {agency.email && <p className="break-all text-sm"><a href={`mailto:${agency.email}`} dir="ltr" onClick={() => trackFunnel("contact_provider", { lang, channel: "email", category: agency.services[0] ?? null, city: agency.city ?? null })}>{agency.email}</a></p>}
         {agency.trade_name && agency.phone && <Button asChild variant="outline" className="h-auto w-full whitespace-normal py-3"><a href={`tel:${agency.phone.replace(/[^\d+]/g,'')}`} onClick={() => onContact("phone")}>{lang==='ar'?'التواصل مع الوكالة':"Contacter l'agence"}</a></Button>}
         {agency.phone && (
           <a

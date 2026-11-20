@@ -1,0 +1,2 @@
+ALTER TABLE public.preregistrations ADD COLUMN source_agency text REFERENCES public.agencies(slug) ON DELETE SET NULL;
+ALTER TABLE public.funnel_events ADD COLUMN channel text CHECK (channel IN ('phone','website','whatsapp','email'));

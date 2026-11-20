@@ -12,7 +12,7 @@ export type FunnelEvent =
   | "track_lead_status";
 
 /** Only non-personal context: never pass names, phones or emails. */
-export type FunnelContext = { lang?: "fr" | "ar"; step?: number; category?: string | null; city?: string | null };
+export type FunnelContext = { lang?: "fr" | "ar"; step?: number; category?: string | null; city?: string | null; channel?: "phone" | "website" | "whatsapp" | "email" };
 
 const SESSION_KEY = "pagema-funnel-session";
 
@@ -50,6 +50,7 @@ export function trackFunnel(event: FunnelEvent, ctx: FunnelContext = {}) {
       step: ctx.step ?? null,
       category: ctx.category?.slice(0, 120) ?? null,
       city: ctx.city?.slice(0, 80) ?? null,
+      channel: ctx.channel ?? null,
     };
     window.gtag?.("event", event, props);
     void (supabase as any)

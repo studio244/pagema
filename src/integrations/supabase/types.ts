@@ -299,6 +299,7 @@ export type Database = {
       funnel_events: {
         Row: {
           category: string | null
+          channel: string | null
           city: string | null
           created_at: string
           event: string
@@ -310,6 +311,7 @@ export type Database = {
         }
         Insert: {
           category?: string | null
+          channel?: string | null
           city?: string | null
           created_at?: string
           event: string
@@ -321,6 +323,7 @@ export type Database = {
         }
         Update: {
           category?: string | null
+          channel?: string | null
           city?: string | null
           created_at?: string
           event?: string
@@ -348,6 +351,7 @@ export type Database = {
           phone: string
           profile: string
           real_estate_intent: string | null
+          source_agency: string | null
           team_size: string | null
         }
         Insert: {
@@ -365,6 +369,7 @@ export type Database = {
           phone: string
           profile?: string
           real_estate_intent?: string | null
+          source_agency?: string | null
           team_size?: string | null
         }
         Update: {
@@ -382,9 +387,18 @@ export type Database = {
           phone?: string
           profile?: string
           real_estate_intent?: string | null
+          source_agency?: string | null
           team_size?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "preregistrations_source_agency_fkey"
+            columns: ["source_agency"]
+            isOneToOne: false
+            referencedRelation: "agencies"
+            referencedColumns: ["slug"]
+          },
+        ]
       }
       pro_funnel_events: {
         Row: {
