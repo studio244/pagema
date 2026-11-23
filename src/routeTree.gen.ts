@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AnnaireRouteImport } from './routes/annaire'
 import { Route as AnnuaireRouteImport } from './routes/annuaire'
 import { Route as AnnuaireAiRouteImport } from './routes/annuaire-ai'
@@ -29,14 +30,22 @@ import { Route as ArInscriptionRouteImport } from './routes/ar_.inscription'
 import { Route as ArMarrakechRouteImport } from './routes/ar_.marrakech'
 import { Route as ArNettoyageCasablancaRouteImport } from './routes/ar_.nettoyage-casablanca'
 import { Route as ArProRouteImport } from './routes/ar_.pro'
+import { Route as ProConnexionRouteImport } from './routes/pro_.connexion'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as AuthenticatedProEspaceRouteImport } from './routes/_authenticated/pro.espace'
+import { Route as ArProConnexionRouteImport } from './routes/ar_.pro_.connexion'
 import { Route as ArServicesIndexRouteImport } from './routes/ar_.services.index'
 import { Route as ArServicesSlugRouteImport } from './routes/ar_.services.$slug'
+import { Route as AuthenticatedArProEspaceRouteImport } from './routes/_authenticated/ar.pro.espace'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnnaireRoute = AnnaireRouteImport.update({
@@ -134,6 +143,11 @@ const ArProRoute = ArProRouteImport.update({
   path: '/ar/pro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProConnexionRoute = ProConnexionRouteImport.update({
+  id: '/pro_/connexion',
+  path: '/pro/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -142,6 +156,16 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedProEspaceRoute = AuthenticatedProEspaceRouteImport.update({
+  id: '/pro/espace',
+  path: '/pro/espace',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ArProConnexionRoute = ArProConnexionRouteImport.update({
+  id: '/ar_/pro_/connexion',
+  path: '/ar/pro/connexion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArServicesIndexRoute = ArServicesIndexRouteImport.update({
@@ -154,6 +178,12 @@ const ArServicesSlugRoute = ArServicesSlugRouteImport.update({
   path: '/ar/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedArProEspaceRoute =
+  AuthenticatedArProEspaceRouteImport.update({
+    id: '/ar/pro/espace',
+    path: '/ar/pro/espace',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -176,10 +206,14 @@ export interface FileRoutesByFullPath {
   '/ar/marrakech': typeof ArMarrakechRoute
   '/ar/nettoyage-casablanca': typeof ArNettoyageCasablancaRoute
   '/ar/pro': typeof ArProRoute
+  '/pro/connexion': typeof ProConnexionRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/pro/espace': typeof AuthenticatedProEspaceRoute
+  '/ar/pro/connexion': typeof ArProConnexionRoute
   '/ar/services/$slug': typeof ArServicesSlugRoute
   '/ar/services/': typeof ArServicesIndexRoute
+  '/ar/pro/espace': typeof AuthenticatedArProEspaceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -202,14 +236,19 @@ export interface FileRoutesByTo {
   '/ar/marrakech': typeof ArMarrakechRoute
   '/ar/nettoyage-casablanca': typeof ArNettoyageCasablancaRoute
   '/ar/pro': typeof ArProRoute
+  '/pro/connexion': typeof ProConnexionRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
+  '/pro/espace': typeof AuthenticatedProEspaceRoute
+  '/ar/pro/connexion': typeof ArProConnexionRoute
   '/ar/services/$slug': typeof ArServicesSlugRoute
   '/ar/services': typeof ArServicesIndexRoute
+  '/ar/pro/espace': typeof AuthenticatedArProEspaceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/annaire': typeof AnnaireRoute
   '/annuaire': typeof AnnuaireRoute
   '/annuaire-ai': typeof AnnuaireAiRoute
@@ -229,10 +268,14 @@ export interface FileRoutesById {
   '/ar_/marrakech': typeof ArMarrakechRoute
   '/ar_/nettoyage-casablanca': typeof ArNettoyageCasablancaRoute
   '/ar_/pro': typeof ArProRoute
+  '/pro_/connexion': typeof ProConnexionRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/_authenticated/pro/espace': typeof AuthenticatedProEspaceRoute
+  '/ar_/pro_/connexion': typeof ArProConnexionRoute
   '/ar_/services/$slug': typeof ArServicesSlugRoute
   '/ar_/services/': typeof ArServicesIndexRoute
+  '/_authenticated/ar/pro/espace': typeof AuthenticatedArProEspaceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -257,10 +300,14 @@ export interface FileRouteTypes {
     | '/ar/marrakech'
     | '/ar/nettoyage-casablanca'
     | '/ar/pro'
+    | '/pro/connexion'
     | '/services/$slug'
     | '/services/'
+    | '/pro/espace'
+    | '/ar/pro/connexion'
     | '/ar/services/$slug'
     | '/ar/services/'
+    | '/ar/pro/espace'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -283,13 +330,18 @@ export interface FileRouteTypes {
     | '/ar/marrakech'
     | '/ar/nettoyage-casablanca'
     | '/ar/pro'
+    | '/pro/connexion'
     | '/services/$slug'
     | '/services'
+    | '/pro/espace'
+    | '/ar/pro/connexion'
     | '/ar/services/$slug'
     | '/ar/services'
+    | '/ar/pro/espace'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/annaire'
     | '/annuaire'
     | '/annuaire-ai'
@@ -309,14 +361,19 @@ export interface FileRouteTypes {
     | '/ar_/marrakech'
     | '/ar_/nettoyage-casablanca'
     | '/ar_/pro'
+    | '/pro_/connexion'
     | '/services/$slug'
     | '/services/'
+    | '/_authenticated/pro/espace'
+    | '/ar_/pro_/connexion'
     | '/ar_/services/$slug'
     | '/ar_/services/'
+    | '/_authenticated/ar/pro/espace'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AnnaireRoute: typeof AnnaireRoute
   AnnuaireRoute: typeof AnnuaireRoute
   AnnuaireAiRoute: typeof AnnuaireAiRoute
@@ -336,8 +393,10 @@ export interface RootRouteChildren {
   ArMarrakechRoute: typeof ArMarrakechRoute
   ArNettoyageCasablancaRoute: typeof ArNettoyageCasablancaRoute
   ArProRoute: typeof ArProRoute
+  ProConnexionRoute: typeof ProConnexionRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  ArProConnexionRoute: typeof ArProConnexionRoute
   ArServicesSlugRoute: typeof ArServicesSlugRoute
   ArServicesIndexRoute: typeof ArServicesIndexRoute
 }
@@ -349,6 +408,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/annaire': {
@@ -484,6 +550,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArProRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pro_/connexion': {
+      id: '/pro_/connexion'
+      path: '/pro/connexion'
+      fullPath: '/pro/connexion'
+      preLoaderRoute: typeof ProConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -496,6 +569,20 @@ declare module '@tanstack/react-router' {
       path: '/services/$slug'
       fullPath: '/services/$slug'
       preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/pro/espace': {
+      id: '/_authenticated/pro/espace'
+      path: '/pro/espace'
+      fullPath: '/pro/espace'
+      preLoaderRoute: typeof AuthenticatedProEspaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/ar_/pro_/connexion': {
+      id: '/ar_/pro_/connexion'
+      path: '/ar/pro/connexion'
+      fullPath: '/ar/pro/connexion'
+      preLoaderRoute: typeof ArProConnexionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ar_/services/': {
@@ -512,11 +599,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/ar/pro/espace': {
+      id: '/_authenticated/ar/pro/espace'
+      path: '/ar/pro/espace'
+      fullPath: '/ar/pro/espace'
+      preLoaderRoute: typeof AuthenticatedArProEspaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedProEspaceRoute: typeof AuthenticatedProEspaceRoute
+  AuthenticatedArProEspaceRoute: typeof AuthenticatedArProEspaceRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedProEspaceRoute: AuthenticatedProEspaceRoute,
+  AuthenticatedArProEspaceRoute: AuthenticatedArProEspaceRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AnnaireRoute: AnnaireRoute,
   AnnuaireRoute: AnnuaireRoute,
   AnnuaireAiRoute: AnnuaireAiRoute,
@@ -536,8 +644,10 @@ const rootRouteChildren: RootRouteChildren = {
   ArMarrakechRoute: ArMarrakechRoute,
   ArNettoyageCasablancaRoute: ArNettoyageCasablancaRoute,
   ArProRoute: ArProRoute,
+  ProConnexionRoute: ProConnexionRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  ArProConnexionRoute: ArProConnexionRoute,
   ArServicesSlugRoute: ArServicesSlugRoute,
   ArServicesIndexRoute: ArServicesIndexRoute,
 }

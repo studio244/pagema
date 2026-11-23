@@ -53,5 +53,10 @@
 - [x] Créer la page « Avantages partenaires » FR/AR : recherche par activité et ville, exemples fictifs validés, bouton « Demander cette offre » vers le formulaire prestataire et suivi des clics.
 - [x] Vérifier les filtres, le préremplissage et les clics dans les deux langues, sur téléphone et ordinateur ; demander la publication de cette page et du bouton du parcours personnalisé.
 - [x] Quick wins batch 1/4 (client journey): funnel tracking, hero buttons, 3-step client forms with CNDP consent, confirmation
-- [ ] Wire contact_lead, view_credit_balance, track_lead_status (need the provider back-office, not built yet)
+- [x] Wire contact_lead, view_credit_balance, track_lead_status in the provider space.
 - [x] Quick wins batch 2/4: directory métier+ville filters, uniform cards/profiles, quote form on every agency, empty-state request
+- [x] Quick wins batch 3/4: provider auth, admin agency link, isolated lead statuses, read-only credit availability, FR/AR end-to-end tests; separate commit, no publication.
+- [ ] Quick wins batch 4/4: Arabic entry and language equivalents, direct GTM events, directory/profile/cleaning SEO, old URL handling, bilingual smoke tests; separate commit, no publication.
+- [ ] Capture all visible quick-wins surfaces at 390px and 1366px, with a committed screenshot index.
+
+Batch 3 verified: own-agency RLS reads and RPC actions, admin account linking, real client → provider qualification, required unsuccessful closure, FR/AR at 390/1366, sign-out guard, saved-request success despite failed email. Migration: `0004_provider_accounts_and_lead_workflow.sql`. Hosted email delivery/settings and a real credit ledger are not verified; no credit ledger exists.

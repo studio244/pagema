@@ -303,11 +303,14 @@ export type Database = {
           city: string | null
           created_at: string
           event: string
+          from_status: string | null
           id: string
           lang: string | null
           path: string | null
+          reason: string | null
           session_id: string
           step: number | null
+          to_status: string | null
         }
         Insert: {
           category?: string | null
@@ -315,11 +318,14 @@ export type Database = {
           city?: string | null
           created_at?: string
           event: string
+          from_status?: string | null
           id?: string
           lang?: string | null
           path?: string | null
+          reason?: string | null
           session_id: string
           step?: number | null
+          to_status?: string | null
         }
         Update: {
           category?: string | null
@@ -327,11 +333,14 @@ export type Database = {
           city?: string | null
           created_at?: string
           event?: string
+          from_status?: string | null
           id?: string
           lang?: string | null
           path?: string | null
+          reason?: string | null
           session_id?: string
           step?: number | null
+          to_status?: string | null
         }
         Relationships: []
       }
@@ -442,6 +451,70 @@ export type Database = {
         }
         Relationships: []
       }
+      provider_lead_states: {
+        Row: {
+          agency_id: string
+          lead_id: string
+          reason: string | null
+          source: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          agency_id: string
+          lead_id: string
+          reason?: string | null
+          source: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          agency_id?: string
+          lead_id?: string
+          reason?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "provider_lead_states_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "agencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      provider_memberships: {
+        Row: {
+          agency_id: string
+          display_name: string | null
+          role: string
+          user_id: string
+        }
+        Insert: {
+          agency_id: string
+          display_name?: string | null
+          role?: string
+          user_id: string
+        }
+        Update: {
+          agency_id?: string
+          display_name?: string | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "provider_memberships_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "agencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -473,6 +546,16 @@ export type Database = {
         }[]
       }
       is_directory_admin: { Args: never; Returns: boolean }
+      provider_owns_agency: { Args: { _agency_id: string }; Returns: boolean }
+      set_provider_lead_status: {
+        Args: {
+          _lead_id: string
+          _reason?: string
+          _source: string
+          _status: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

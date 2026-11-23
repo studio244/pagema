@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ProviderAccountLink } from "@/components/provider/ProviderAccountLink";
 import { ChevronDown } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import logoAsset from "@/assets/pagema-logo.png";
@@ -83,6 +84,7 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-3">
+          <ProviderAccountLink lang={lang}/>
           <a
             href={switchHref}
             hrefLang={lang === "ar" ? "fr" : "ar"}

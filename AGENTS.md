@@ -28,3 +28,4 @@
 - Agency profiles reuse /services/$slug; detailed offerings use relational links and coverage cities for compatibility, preserving existing category values.
 - Directory management uses authenticated server functions plus admin-only RLS; public requests stay pending until manual qualification, with database-locked selections capped at three and no credit or subscription operations.
 - Client journey analytics go through `trackFunnel` (src/lib/funnel-tracking.ts) into the insert-only `funnel_events` table plus dataLayer, with no personal data; client request forms share the 3-step wizard in src/components/request and record consent with a timestamp.
+- Provider accounts use a separate single-agency membership with a fixed provider role; server functions and RLS scope requests to that agency, while a locked status RPC validates transitions without changing shared request qualification or credits.
