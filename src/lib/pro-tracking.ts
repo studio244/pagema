@@ -1,3 +1,5 @@
+import { pushGtmEvent } from "./gtm";
+import { CATEGORIES, COVERAGE_CITIES } from "./catalog";
 import { supabase } from "@/integrations/supabase/client";
 
 export type HeroVariant = "a" | "b";
@@ -57,9 +59,11 @@ export function trackPro(
       store?.setItem(key, "1");
     }
 
-    window.gtag?.("event", `pro_${event}`, { hero_variant: heroVariant, ...extra });
+    const category=extra.category?(CATEGORIES.includes(extra.category)?extra.category:"Autre"):null;
+    const city=extra.city&&COVERAGE_CITIES.includes(extra.city)?extra.city:null;
+    pushGtmEvent(`pro_${event}`, { hero_variant: heroVariant, category, city });
     if (event === "form_submit")
-      window.fbq?.("track", "Lead", { content_category: extra.category });
+      window.fbq?.("track", "Lead", { content_category: category });
     else window.fbq?.("trackCustom", `Pro_${event}`, { hero_variant: heroVariant });
 
     void (supabase as any)
@@ -68,8 +72,8 @@ export function trackPro(
         event,
         session_id: sessionId(),
         hero_variant: heroVariant,
-        category: extra.category ?? null,
-        city: extra.city ?? null,
+        category,
+        city,
         utm_source: utm("utm_source"),
         utm_medium: utm("utm_medium"),
         utm_campaign: utm("utm_campaign"),

@@ -12,3 +12,8 @@ INSERT INTO public.preregistrations(id,full_name,phone,email,city,category,profi
 ('22222222-2222-4222-8222-222222222224','Exemple demande directe','+212600000004','example-client-4@example.com','Marrakech','Assurance','client','Exemple fictif : couverture pour une entreprise.','meta-assurances-et-conseils',true,now()) ON CONFLICT DO NOTHING;
 INSERT INTO public.provider_memberships(user_id,agency_id,display_name) SELECT u.id,a.id,'Compte exemple' FROM auth.users u JOIN public.agencies a ON a.slug=CASE u.email WHEN 'quick-wins-provider@example.com' THEN 'meta-assurances-et-conseils' ELSE 'asomovit-nettoyage' END WHERE u.email IN ('quick-wins-provider@example.com','quick-wins-other@example.com') ON CONFLICT DO NOTHING;
 INSERT INTO public.user_roles(user_id,role) SELECT id,'admin' FROM auth.users WHERE email='quick-wins-admin@example.com' ON CONFLICT DO NOTHING;
+
+INSERT INTO public.preregistrations(id,full_name,phone,email,city,category,profile,need_details,source_agency,consent,consent_at) VALUES
+('22222222-2222-4222-8222-222222222225','Exemple nouveau besoin','+212600000005','example-client-5@example.com','Marrakech','Assurance','client','Exemple fictif : demande de couverture professionnelle.','meta-assurances-et-conseils',true,now()),
+('22222222-2222-4222-8222-222222222226','مثال متابعة طلب','+212600000006','example-client-6@example.com','Marrakech','Assurance','client','مثال افتراضي لمتابعة طلب تأمين مهني.','meta-assurances-et-conseils',true,now()) ON CONFLICT DO NOTHING;
+INSERT INTO public.provider_lead_states(agency_id,source,lead_id,status) SELECT id,'preregistrations','22222222-2222-4222-8222-222222222226','contacte' FROM public.agencies WHERE slug='meta-assurances-et-conseils' ON CONFLICT DO NOTHING;

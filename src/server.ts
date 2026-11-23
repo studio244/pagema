@@ -47,6 +47,7 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if(new URL(request.url).pathname.startsWith('/wp-content/'))return new Response('Gone',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8'}});
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

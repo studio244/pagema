@@ -1,3 +1,5 @@
+import { pushGtmEvent } from "./gtm";
+import { CATEGORIES, COVERAGE_CITIES } from "./catalog";
 import { supabase } from "@/integrations/supabase/client";
 
 export type FunnelEvent =
@@ -48,14 +50,14 @@ export function trackFunnel(event: FunnelEvent, ctx: FunnelContext = {}) {
       lang,
       path,
       step: ctx.step ?? null,
-      category: ctx.category?.slice(0, 120) ?? null,
-      city: ctx.city?.slice(0, 80) ?? null,
+      category: ctx.category ? (CATEGORIES.includes(ctx.category) ? ctx.category : "Autre") : null,
+      city: ctx.city && COVERAGE_CITIES.includes(ctx.city) ? ctx.city : null,
       channel: ctx.channel ?? null,
-      from_status: ctx.from ?? null,
-      to_status: ctx.to ?? null,
+      from_status: ctx.from && ["nouveau","contacte","qualifie","non_abouti"].includes(ctx.from) ? ctx.from : null,
+      to_status: ctx.to && ["nouveau","contacte","qualifie","non_abouti"].includes(ctx.to) ? ctx.to : null,
       reason: ctx.reason ?? null,
     };
-    window.gtag?.("event", event, props);
+    pushGtmEvent(event, {...props, from:props.from_status, to:props.to_status});
     void (supabase as any)
       .from("funnel_events")
       .insert({ event, session_id: sessionId(), ...props })

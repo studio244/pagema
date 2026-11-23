@@ -1,17 +1,109 @@
 # Quick wins — draft screenshots
 
-Draft preview only; not published. Mobile: 390 px. Desktop: 1366 px. Test accounts and clients are examples.
+Captured in this draft preview, not published. Mobile: 390 × 844 px. Desktop: 1366 × 1000 px. Example accounts and requests only; no credentials captured.
 
-- `10-pro-admin-link-desktop.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-cloture-ar-1366.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-cloture-ar-390.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-cloture-fr-1366.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-cloture-fr-390.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-connexion-ar-1366.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-connexion-ar-390.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-connexion-fr-1366.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-connexion-fr-390.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-leads-ar-1366.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-leads-ar-390.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-leads-fr-1366.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
-- `10-pro-leads-fr-390.png` — Provider account access, agency-specific leads, closure reasons, or administrator account linking.
+- `01-accueil-ar-desktop.png` — Hero client/provider entry; Arabic service and Casablanca links visible in the first screen.
+- `01-accueil-ar-mobile.png` — Hero client/provider entry; Arabic service and Casablanca links visible in the first screen.
+- `01-accueil-fr-desktop.png` — Hero client/provider entry; Arabic service and Casablanca links visible in the first screen.
+- `01-accueil-fr-mobile.png` — Hero client/provider entry; Arabic service and Casablanca links visible in the first screen.
+- `02-parcours-personnalise-ar-desktop.png` — Existing personalized future-platform preview retained.
+- `02-parcours-personnalise-ar-mobile.png` — Existing personalized future-platform preview retained.
+- `02-parcours-personnalise-fr-desktop.png` — Existing personalized future-platform preview retained.
+- `02-parcours-personnalise-fr-mobile.png` — Existing personalized future-platform preview retained.
+- `03-formulaire-etape1-ar-desktop.png` — Request step 1: service selection.
+- `03-formulaire-etape1-ar-mobile.png` — Request step 1: service selection.
+- `03-formulaire-etape1-fr-desktop.png` — Request step 1: service selection.
+- `03-formulaire-etape1-fr-mobile.png` — Request step 1: service selection.
+- `04-formulaire-etape2-ar-desktop.png` — Request step 2: city selection with persisted answers.
+- `04-formulaire-etape2-ar-mobile.png` — Request step 2: city selection with persisted answers.
+- `04-formulaire-etape2-fr-desktop.png` — Request step 2: city selection with persisted answers.
+- `04-formulaire-etape2-fr-mobile.png` — Request step 2: city selection with persisted answers.
+- `05-formulaire-etape3-ar-desktop.png` — Request step 3: description, contact fields last, required CNDP consent.
+- `05-formulaire-etape3-ar-mobile.png` — Request step 3: description, contact fields last, required CNDP consent.
+- `05-formulaire-etape3-fr-desktop.png` — Request step 3: description, contact fields last, required CNDP consent.
+- `05-formulaire-etape3-fr-mobile.png` — Request step 3: description, contact fields last, required CNDP consent.
+- `06-confirmation-ar-desktop.png` — Saved-request confirmation, summary, next steps and contact channels.
+- `06-confirmation-ar-mobile.png` — Saved-request confirmation, summary, next steps and contact channels.
+- `06-confirmation-fr-desktop.png` — Saved-request confirmation, summary, next steps and contact channels.
+- `06-confirmation-fr-mobile.png` — Saved-request confirmation, summary, next steps and contact channels.
+- `07-fiche-agence-ar-desktop.png` — Uniform agency profile, services, coverage and quote action.
+- `07-fiche-agence-ar-mobile.png` — Uniform agency profile, services, coverage and quote action.
+- `07-fiche-agence-devis-ar-desktop.png` — Uniform agency profile, services, coverage and quote action.
+- `07-fiche-agence-devis-ar-mobile.png` — Uniform agency profile, services, coverage and quote action.
+- `07-fiche-agence-devis-fr-desktop.png` — Uniform agency profile, services, coverage and quote action.
+- `07-fiche-agence-devis-fr-mobile.png` — Uniform agency profile, services, coverage and quote action.
+- `07-fiche-agence-fr-desktop.png` — Uniform agency profile, services, coverage and quote action.
+- `07-fiche-agence-fr-mobile.png` — Uniform agency profile, services, coverage and quote action.
+- `07b-fiche-sans-prestations-ar-desktop.png` — Agency without detailed offerings still provides a category-based quote form.
+- `07b-fiche-sans-prestations-ar-mobile.png` — Agency without detailed offerings still provides a category-based quote form.
+- `07b-fiche-sans-prestations-devis-ar-desktop.png` — Agency without detailed offerings still provides a category-based quote form.
+- `07b-fiche-sans-prestations-devis-ar-mobile.png` — Agency without detailed offerings still provides a category-based quote form.
+- `07b-fiche-sans-prestations-devis-fr-desktop.png` — Agency without detailed offerings still provides a category-based quote form.
+- `07b-fiche-sans-prestations-devis-fr-mobile.png` — Agency without detailed offerings still provides a category-based quote form.
+- `07b-fiche-sans-prestations-fr-desktop.png` — Agency without detailed offerings still provides a category-based quote form.
+- `07b-fiche-sans-prestations-fr-mobile.png` — Agency without detailed offerings still provides a category-based quote form.
+- `08-annuaire-filtres-ar-desktop.png` — Combined trade and city filters preserved in the URL.
+- `08-annuaire-filtres-ar-mobile.png` — Combined trade and city filters preserved in the URL.
+- `08-annuaire-filtres-fr-desktop.png` — Combined trade and city filters preserved in the URL.
+- `08-annuaire-filtres-fr-mobile.png` — Combined trade and city filters preserved in the URL.
+- `09-annuaire-vide-ar-desktop.png` — Friendly empty result and request-to-Page.ma action.
+- `09-annuaire-vide-ar-mobile.png` — Friendly empty result and request-to-Page.ma action.
+- `09-annuaire-vide-fr-desktop.png` — Friendly empty result and request-to-Page.ma action.
+- `09-annuaire-vide-fr-mobile.png` — Friendly empty result and request-to-Page.ma action.
+- `09b-annuaire-vide-demande-ar-desktop.png` — Fallback request form opened from an empty result.
+- `09b-annuaire-vide-demande-ar-mobile.png` — Fallback request form opened from an empty result.
+- `09b-annuaire-vide-demande-fr-desktop.png` — Fallback request form opened from an empty result.
+- `09b-annuaire-vide-demande-fr-mobile.png` — Fallback request form opened from an empty result.
+- `10-espace-pro-leads-ar-desktop.png` — Provider account access and own-agency lead inbox.
+- `10-espace-pro-leads-ar-mobile.png` — Provider account access and own-agency lead inbox.
+- `10-espace-pro-leads-fr-desktop.png` — Provider account access and own-agency lead inbox.
+- `10-espace-pro-leads-fr-mobile.png` — Provider account access and own-agency lead inbox.
+- `10-pro-admin-link-desktop.png` — Administrator links an existing provider account to the selected agency.
+- `10-pro-cloture-ar-1366.png` — Provider account access and own-agency lead inbox.
+- `10-pro-cloture-ar-390.png` — Provider account access and own-agency lead inbox.
+- `10-pro-cloture-fr-1366.png` — Provider account access and own-agency lead inbox.
+- `10-pro-cloture-fr-390.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-ar-1366.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-ar-390.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-ar-desktop.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-ar-mobile.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-fr-1366.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-fr-390.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-fr-desktop.png` — Provider account access and own-agency lead inbox.
+- `10-pro-connexion-fr-mobile.png` — Provider account access and own-agency lead inbox.
+- `10-pro-leads-ar-1366.png` — Provider account access and own-agency lead inbox.
+- `10-pro-leads-ar-390.png` — Provider account access and own-agency lead inbox.
+- `10-pro-leads-fr-1366.png` — Provider account access and own-agency lead inbox.
+- `10-pro-leads-fr-390.png` — Provider account access and own-agency lead inbox.
+- `11-espace-pro-cloture-ar-desktop.png` — Closed lead statuses and reasons.
+- `11-espace-pro-cloture-ar-mobile.png` — Closed lead statuses and reasons.
+- `11-espace-pro-cloture-fr-desktop.png` — Closed lead statuses and reasons.
+- `11-espace-pro-cloture-fr-mobile.png` — Closed lead statuses and reasons.
+- `11b-espace-pro-contact-ar-desktop.png` — Contacted leads with qualification and closure actions.
+- `11b-espace-pro-contact-ar-mobile.png` — Contacted leads with qualification and closure actions.
+- `11b-espace-pro-contact-fr-desktop.png` — Contacted leads with qualification and closure actions.
+- `11b-espace-pro-contact-fr-mobile.png` — Contacted leads with qualification and closure actions.
+- `11c-espace-pro-motif-ar-desktop.png` — Required unsuccessful-closure reason selector.
+- `11c-espace-pro-motif-ar-mobile.png` — Required unsuccessful-closure reason selector.
+- `11c-espace-pro-motif-fr-desktop.png` — Required unsuccessful-closure reason selector.
+- `11c-espace-pro-motif-fr-mobile.png` — Required unsuccessful-closure reason selector.
+- `12-services-ar-desktop.png` — Services page entry and real agency results.
+- `12-services-ar-mobile.png` — Services page entry and real agency results.
+- `12-services-fr-desktop.png` — Services page entry and real agency results.
+- `12-services-fr-mobile.png` — Services page entry and real agency results.
+- `13-services-guide-ar-desktop.png` — Bilingual useful service guide and trade-specific real agency/local links.
+- `13-services-guide-ar-mobile.png` — Bilingual useful service guide and trade-specific real agency/local links.
+- `13-services-guide-fr-desktop.png` — Bilingual useful service guide and trade-specific real agency/local links.
+- `13-services-guide-fr-mobile.png` — Bilingual useful service guide and trade-specific real agency/local links.
+- `13b-services-demande-ar-desktop.png` — Shared request form on the services page.
+- `13b-services-demande-ar-mobile.png` — Shared request form on the services page.
+- `13b-services-demande-fr-desktop.png` — Shared request form on the services page.
+- `13b-services-demande-fr-mobile.png` — Shared request form on the services page.
+- `14-nettoyage-casablanca-ar-desktop.png` — Aligned French/Arabic Casablanca cleaning title and H1.
+- `14-nettoyage-casablanca-ar-mobile.png` — Aligned French/Arabic Casablanca cleaning title and H1.
+- `14-nettoyage-casablanca-fr-desktop.png` — Aligned French/Arabic Casablanca cleaning title and H1.
+- `14-nettoyage-casablanca-fr-mobile.png` — Aligned French/Arabic Casablanca cleaning title and H1.
+- `14b-nettoyage-prestations-ar-desktop.png` — Cleaning service structure and existing provider links.
+- `14b-nettoyage-prestations-ar-mobile.png` — Cleaning service structure and existing provider links.
+- `14b-nettoyage-prestations-fr-desktop.png` — Cleaning service structure and existing provider links.
+- `14b-nettoyage-prestations-fr-mobile.png` — Cleaning service structure and existing provider links.

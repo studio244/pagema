@@ -9,9 +9,9 @@ import { FREE_MONTH_OFFER } from "@/lib/free-month-offer";
  */
 const fr = {
   meta: {
-    title: "Société de nettoyage à Casablanca : 3 devis | Page.ma",
+    title: "Société de nettoyage à Casablanca | 3 devis de Page.ma",
     description:
-      "Décrivez votre besoin : Page.ma le qualifie par téléphone et vous transmet jusqu'à 3 devis de sociétés de nettoyage vérifiées à Casablanca. Préinscriptions ouvertes.",
+      "Société de nettoyage à Casablanca : décrivez votre besoin, Page.ma le qualifie puis le transmet à 3 prestataires maximum selon disponibilité.",
     ogTitle: "Société de nettoyage à Casablanca — jusqu'à 3 devis de pros vérifiés",
     ogDescription:
       "Page.ma qualifie votre demande par téléphone, puis vous envoie jusqu'à 3 devis comparables de sociétés de nettoyage vérifiées à Casablanca.",
@@ -19,7 +19,7 @@ const fr = {
   hero: {
     imgAlt: "Équipe de professionnels marocains de la sécurité, du nettoyage et des services",
     kicker: "Préinscriptions ouvertes · Casablanca",
-    title: "Trouver une société de nettoyage à Casablanca",
+    title: "Société de nettoyage à Casablanca",
     titleHighlights: ["société de nettoyage", "Casablanca"],
     subtitle:
       "Décrivez votre besoin en deux minutes. Page.ma le qualifie par téléphone, puis vous transmet jusqu'à 3 devis de sociétés de nettoyage vérifiées à Casablanca.",
@@ -196,7 +196,7 @@ const ar: Copy = {
   hero: {
     imgAlt: "فريق من المهنيين المغاربة في الأمن والنظافة والخدمات",
     kicker: "التسجيلات المسبقة مفتوحة · الدار البيضاء",
-    title: "إيجاد شركة تنظيف في الدار البيضاء",
+    title: "شركة تنظيف في الدار البيضاء",
     titleHighlights: ["شركة تنظيف", "الدار البيضاء"],
     subtitle:
       "اشرحوا حاجتكم في دقيقتين. Page.ma يؤهّلها بالهاتف ثم يرسل لكم حتى 3 عروض أسعار من شركات تنظيف موثوقة في الدار البيضاء.",

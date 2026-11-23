@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { DirectoryGuide } from "./DirectoryGuide";
 import { AgencyFacts } from "./AgencyFacts";
 import { AgencyRequestForm } from "./AgencyRequestForm";
 import { trackFunnel } from "@/lib/funnel-tracking";
@@ -62,6 +63,7 @@ export default function AgencyDirectory({
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{copy.intro}</p>
 
+          <Button asChild variant="outline" className="mt-5"><a href="#demande-page">{lang==='ar'?'أشرح حاجتي':'Décrire mon besoin'}</a></Button>
           <form
             role="search"
             aria-label={fc.searchLabel}
@@ -167,6 +169,8 @@ export default function AgencyDirectory({
           <EmptyState lang={lang} copy={copy} service={service} city={filters.city} label={label} />
         )}
       </section>
+      <DirectoryGuide lang={lang} agencies={agencies}/>
+      <section id="demande-page" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-10"><AgencyRequestForm lang={lang} offerings={[]} services={CATEGORIES} defaultOffering={service??CATEGORIES[0]??''} defaultCity={filters.city??''} embedded/></section>
       <FrequentlyAskedQuestions lang={lang} variant="directory" />
       <AgencyProCta lang={lang} />
     </AgenciesLayout>

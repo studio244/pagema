@@ -208,18 +208,19 @@ function Hero() {
 
         <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 drop [animation-delay:240ms]">
           <a
-            href="#section-prestataire"
+            href={lang === "ar" ? "/ar/pro" : "#section-prestataire"}
             className="inline-flex items-center justify-center w-full sm:w-auto bg-terra text-paper border-2 border-paper font-display text-xl leading-none tracking-tight px-8 py-4 lift"
           >
             {t.hero.proCta}
           </a>
           <a
-            href="#section-client"
+            href={lang === "ar" ? "/ar/services#demande-page" : "#section-client"}
             className="order-first sm:order-none inline-flex items-center justify-center w-full sm:w-auto bg-paper text-ink border-2 border-paper font-display text-xl leading-none tracking-tight px-8 py-4 lift hover:bg-paper-deep"
           >
             {t.hero.secondary}
           </a>
         </div>
+        {lang === "ar" && <nav aria-label="الخدمات المحلية" className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm"><a href="/ar/services" className="underline underline-offset-4">جميع مقدّمي الخدمات</a><a href="/ar/nettoyage-casablanca" className="underline underline-offset-4">التنظيف في الدار البيضاء</a></nav>}
         <a
           href={lang === "ar" ? "/ar/pro" : "/pro"}
           className="mt-4 inline-block text-sm text-paper underline underline-offset-4 hover:text-paper/80"

@@ -6,21 +6,21 @@
 - [x] Réutiliser la fiche et l’annuaire ; ajouter liens par prestation/ville, demande qualifiable, sélection manuelle de trois prestataires maximum et envoi email explicite sans crédits.
 - [x] Ajouter une gestion réservée aux administrateurs puisque aucun back-office n’existe ; lecture/écriture protégées côté serveur et RLS, zones et prestations configurables.
 - [x] Vérifier dépôt public, filtres, SEO et RTL desktop/mobile, 13 tests ; conserver /annuaire et /ar/annuaire hors indexation/sitemap, sans publier le site. Test supprimé après contrôle.
-- [ ] Tester édition, qualification et transmission connecté : aucun compte applicatif existant et création du compte de test non autorisée ; un administrateur doit se connecter puis être habilité explicitement. Aucun rôle admin attribué automatiquement.
+- [ ] Ancien back-office : édition, qualification centrale et transmission email réelle non testées ; rattachement admin vérifié. Envoi réel non autorisé dans cette demande.
 
 ## Positionnement acquisition clients & achat automatique — 30 octobre 2026
 
 - [x] Accueil FR/AR : positionnement « plateforme d’acquisition clients et de visibilité », retrait des volumes de leads par forfait (« Jusqu’à 5 / 15 / 36 leads ») et de « NOS 3 PROMESSES » ; crédits présentés comme utilisables librement (visibilité, campagnes, opportunités). Les « jusqu’à 3 devis » côté clients sont conservés.
 - [x] Section « Achat automatique » FR/AR, question FAQ et formulaire prestataire de l’accueil : mode d’achat, zone d’intervention et budget mensuel, enregistrés dans `need_details` et détaillés dans l’email.
-- [ ] Colonnes dédiées pour ces critères : la migration doit être appliquée via Lovable (les migrations poussées par git ne le sont pas, cf. tables agences absentes).
-- [ ] Moteur réel d’attribution et de débit des crédits : nécessite les comptes prestataires et un solde de crédits.
+- [ ] Hors quick wins : colonnes dédiées pour ces critères : la migration doit être appliquée via Lovable (les migrations poussées par git ne le sont pas, cf. tables agences absentes).
+- [ ] Hors quick wins : moteur réel d’attribution et de débit des crédits : nécessite les comptes prestataires et un solde de crédits.
 
 ## Audit technique SEO — 23 octobre 2026
 
 - [x] Examiner les pages, liens, réponses HTTP, balises et sitemap ; corriger les groupes Googlebot/Bingbot sans changer le design ni les exclusions volontaires.
 - [x] Vérifier les corrections et fournir un rapport distinguant les défauts du site des états rapportés par Google.
 - [ ] Diagnostiquer les 134 occurrences : bloqué par l’absence d’exports des URL concernées, connexion Search Console refusée.
-- [ ] Ajouter les fiches d’agences au sitemap : source permanente rétablie le 18 novembre ; extension à traiter séparément. Sitemap actuel conservé, sans changement des exclusions annuaire FR/AR.
+- [x] Ajouter les fiches d’agences publiées FR/AR au sitemap via lecture anonyme paginée ; exclusions annuaire FR/AR conservées.
 
 ## Offre du premier mois — 10 places
 
@@ -56,7 +56,9 @@
 - [x] Wire contact_lead, view_credit_balance, track_lead_status in the provider space.
 - [x] Quick wins batch 2/4: directory métier+ville filters, uniform cards/profiles, quote form on every agency, empty-state request
 - [x] Quick wins batch 3/4: provider auth, admin agency link, isolated lead statuses, read-only credit availability, FR/AR end-to-end tests; separate commit, no publication.
-- [ ] Quick wins batch 4/4: Arabic entry and language equivalents, direct GTM events, directory/profile/cleaning SEO, old URL handling, bilingual smoke tests; separate commit, no publication.
-- [ ] Capture all visible quick-wins surfaces at 390px and 1366px, with a committed screenshot index.
+- [x] Quick wins batch 4/4: Arabic entry and language equivalents, direct GTM events, directory/profile/cleaning SEO, old URL handling, bilingual smoke tests; separate commit, no publication.
+- [x] Capture all visible quick-wins surfaces at 390px and 1366px, with a committed screenshot index.
 
 Batch 3 verified: own-agency RLS reads and RPC actions, admin account linking, real client → provider qualification, required unsuccessful closure, FR/AR at 390/1366, sign-out guard, saved-request success despite failed email. Migration: `0004_provider_accounts_and_lead_workflow.sql`. Hosted email delivery/settings and a real credit ledger are not verified; no credit ledger exists.
+
+Batch 4 verified: direct named GTM events with gtag removed, Supabase inserts retained, 340 FR / 310 AR guide words, eight page metadata/H1/canonical/hreflang checks, filtered canonicals, published agency sitemap pairs, annuaire noindex, wp-content 410, hosted HTTP→HTTPS 301, all equivalent language switches, partner pages 200. 105 screenshots cover batches 1–4. No batch 4 migration. No publication.

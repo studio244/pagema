@@ -23,9 +23,11 @@
 - Public pages share the bilingual FAQ presentation and audience-specific copy in `src/components/faq`; cleaning keeps its existing sector-specific FAQ to avoid duplication.
 - Bilingual SEO alternates use `fr-MA`, `ar-MA`, and `x-default` in the shared head helper to match the site's Moroccan audience.
 - Partner benefits use a browser-safe example catalogue with intersecting activity/city filters and the shared provider form; log offer clicks with their example ID and retain that ID in the notification source so interest never implies coupon activation.
-- Extend the router-derived sitemap with agency details only after the published-only source is available; use paginated anonymous reads and surface failures rather than seed substitutes or partial XML.
+- The router-derived sitemap adds bilingual agency profiles from paginated anonymous published-only reads; source failures return 503 rather than example substitutes or partial XML.
 - Keep Bun registry concurrency limited in bunfig.toml to reduce shared-cache throttling without changing dependency versions or supply-chain safeguards.
 - Agency profiles reuse /services/$slug; detailed offerings use relational links and coverage cities for compatibility, preserving existing category values.
 - Directory management uses authenticated server functions plus admin-only RLS; public requests stay pending until manual qualification, with database-locked selections capped at three and no credit or subscription operations.
 - Client journey analytics go through `trackFunnel` (src/lib/funnel-tracking.ts) into the insert-only `funnel_events` table plus dataLayer, with no personal data; client request forms share the 3-step wizard in src/components/request and record consent with a timestamp.
 - Provider accounts use a separate single-agency membership with a fixed provider role; server functions and RLS scope requests to that agency, while a locked status RPC validates transitions without changing shared request qualification or credits.
+
+- GTM measurement uses named object events through a browser-safe helper; tracked categories and cities are catalogue values only, and unsuccessful lead reasons are controlled codes rather than free text.
