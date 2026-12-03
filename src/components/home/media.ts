@@ -117,3 +117,38 @@ export const AGENCY_PHOTOS: Record<string, string> = {
   "azur-facilities": agence_azur_facilities,
   "asomovit-securite-privee": agence_asomovit_securite_privee,
 };
+
+/** Image descriptions (the pictures are illustrative scenes, not a named agency's staff). */
+export const MEDIA_ALTS: Record<"client" | "pro", Text> = {
+  client: {
+    fr: "Femme décrivant son besoin de service sur son téléphone",
+    ar: "امرأة تصف الخدمة التي تحتاجها على هاتفها",
+  },
+  pro: {
+    fr: "Professionnels de la sécurité, du nettoyage et des services aux entreprises",
+    ar: "مهنيون في الأمن والنظافة وخدمات المقاولات",
+  },
+};
+
+export const AGENCY_PHOTO_ALTS: Record<string, Text> = {
+  "asomovit-nettoyage": {
+    fr: "Équipe de nettoyage entretenant le sol et les vitres d'un hall",
+    ar: "فريق نظافة ينظّف أرضية وزجاج بهو",
+  },
+  "azur-protection": {
+    fr: "Agents de sécurité accueillant les invités à l'entrée d'un événement",
+    ar: "أعوان أمن يستقبلون الضيوف عند مدخل تظاهرة",
+  },
+  "s4u-safety-for-you": {
+    fr: "Agent de sécurité effectuant une ronde à l'entrée d'une résidence",
+    ar: "عون أمن يقوم بدورية عند مدخل إقامة",
+  },
+  "azur-facilities": {
+    fr: "Agent d'entretien lustrant un sol en marbre avec une machine",
+    ar: "عامل نظافة يلمّع أرضية رخامية بآلة",
+  },
+  "asomovit-securite-privee": {
+    fr: "Agent de sécurité surveillant des écrans de vidéosurveillance à un accueil",
+    ar: "عون أمن يراقب شاشات كاميرات المراقبة في مكتب استقبال",
+  },
+};

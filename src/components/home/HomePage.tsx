@@ -16,7 +16,14 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { RichLine } from "@/components/site/RichLine";
 import { StepFigure } from "@/components/site/StepFigure";
-import { AGENCY_PHOTOS, CITY_TILES, HOME_MEDIA, SERVICE_CARDS } from "./media";
+import {
+  AGENCY_PHOTO_ALTS,
+  AGENCY_PHOTOS,
+  CITY_TILES,
+  HOME_MEDIA,
+  MEDIA_ALTS,
+  SERVICE_CARDS,
+} from "./media";
 
 export default function HomePage({ lang }: { lang: Lang }) {
   useEffect(() => {
@@ -164,12 +171,12 @@ function Hero() {
             <span>{t.categories.title}</span>
           </a>
           <a href="#section-partenaires" className="av-glass av-stat col-span-2 lg:col-span-1">
-            <span className="flex -space-x-2 rtl:space-x-reverse" dir="ltr">
+            <span className="flex -space-x-2 rtl:space-x-reverse" dir="ltr" aria-hidden="true">
               {SEED_AGENCIES.slice(0, 4).map((a) => (
                 <img
                   key={a.slug}
                   src={AGENCY_PHOTOS[a.slug]}
-                  alt=""
+                  alt={AGENCY_PHOTO_ALTS[a.slug]?.[lang] ?? a.name}
                   className="h-10 w-10 rounded-full border-2 border-white/80 object-cover"
                 />
               ))}
@@ -193,9 +200,7 @@ function PartnerStrip() {
           {[0, 1, 2, 3].map((copy) => (
             <ul key={copy} aria-hidden={copy > 0}>
               {SEED_AGENCIES.map((a) => (
-                <li key={a.slug}>
-                  {a.logo_url && <img src={a.logo_url} alt={copy ? "" : a.name} />}
-                </li>
+                <li key={a.slug}>{a.logo_url && <img src={a.logo_url} alt={a.name} />}</li>
               ))}
             </ul>
           ))}
@@ -339,7 +344,7 @@ function Services() {
 }
 
 function ClientSection() {
-  const { t } = useT();
+  const { t, lang } = useT();
   return (
     <section id="section-client" className="av-panel av-section av-sand">
       <div className={`${PAD} grid items-start gap-10 lg:grid-cols-2 lg:gap-16`}>
@@ -357,7 +362,7 @@ function ClientSection() {
           <RichLine parts={t.client.browse} className="max-w-prose leading-relaxed text-ink-soft" />
           <p className="text-xs text-ink-soft">{t.client.caption}</p>
           <div className="av-media h-64 w-full lg:h-96" data-parallax>
-            <img src={HOME_MEDIA.client} alt="" loading="lazy" />
+            <img src={HOME_MEDIA.client} alt={MEDIA_ALTS.client[lang]} loading="lazy" />
           </div>
         </div>
         <div className="lg:sticky lg:top-28" data-reveal="up">
@@ -473,7 +478,11 @@ function Partners() {
             return (
               <li key={`${agency.slug}-${copy}`} aria-hidden={copy || undefined}>
                 <div className="av-media aspect-[4/5] sm:aspect-auto">
-                  <img src={AGENCY_PHOTOS[agency.slug]} alt="" loading="lazy" />
+                  <img
+                    src={AGENCY_PHOTOS[agency.slug]}
+                    alt={AGENCY_PHOTO_ALTS[agency.slug]?.[lang] ?? agency.name}
+                    loading="lazy"
+                  />
                 </div>
                 <div
                   className={`flex flex-col items-start gap-4 rounded-3xl p-6 av-tint-${(i % 3) + 1}`}
@@ -544,7 +553,7 @@ function WhatsAppSection() {
 }
 
 function ProSection({ selection }: { selection: { category: string; city: string } | null }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   return (
     <section id="section-prestataire" className="av-panel av-section">
       <div className={`${PAD} grid items-start gap-10 lg:grid-cols-2 lg:gap-16`}>
@@ -558,7 +567,7 @@ function ProSection({ selection }: { selection: { category: string; city: string
         </div>
         <div className="order-1 flex flex-col items-start gap-5 lg:order-2" data-reveal="up">
           <div className="av-media h-60 w-full lg:h-[26rem]" data-parallax>
-            <img src={HOME_MEDIA.pro} alt="" loading="lazy" />
+            <img src={HOME_MEDIA.pro} alt={MEDIA_ALTS.pro[lang]} loading="lazy" />
           </div>
           <Chip>{t.pro.eyebrow}</Chip>
           <h2 className={H2}>
@@ -751,7 +760,12 @@ function Closing() {
   return (
     <div className="av-panel av-closing">
       <div className="absolute inset-0 -z-10 overflow-hidden" data-parallax>
-        <img src={HOME_MEDIA.pro} alt="" loading="lazy" className="h-full w-full object-cover" />
+        <img
+          src={HOME_MEDIA.pro}
+          alt={MEDIA_ALTS.pro[lang]}
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
       </div>
       <div aria-hidden="true" className="av-closing-shade absolute inset-0 -z-10" />
       <div className={`${PAD} flex flex-col items-start gap-6`} data-reveal="up">

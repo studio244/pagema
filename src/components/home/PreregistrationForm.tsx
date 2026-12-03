@@ -192,7 +192,7 @@ function ProviderPreregistrationForm({
           <span className="absolute -top-3 -right-3 w-14 h-14 stamp" aria-hidden="true">
             <img
               src={STAMP_URL}
-              alt=""
+              alt="Page.ma"
               className="w-full h-full object-cover rounded-lg border-2 border-ink shadow-cut"
             />
           </span>
