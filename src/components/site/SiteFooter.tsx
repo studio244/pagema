@@ -86,10 +86,6 @@ export function SiteFooter({
           ))}
         </div>
 
-        <p aria-hidden="true" className="av-wordmark" dir="ltr">
-          page.ma
-        </p>
-
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-white/65">
             © 2026 PAGE.MA ·
@@ -110,6 +106,11 @@ export function SiteFooter({
           </span>
         </div>
       </Reveal>
+
+      {/* Decorative: the lower half is cut off by the bottom of the footer. */}
+      <p aria-hidden="true" className="av-wordmark" dir="ltr">
+        page.ma
+      </p>
     </footer>
   );
 }

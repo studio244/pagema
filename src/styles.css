@@ -1581,14 +1581,19 @@ a.av-dot:hover {
   color: #fff;
 }
 .av-wordmark {
-  margin-top: 2.5rem;
+  height: 0.76em;
+  margin-top: -0.2em;
+  overflow: hidden;
   text-align: center;
   font-family: var(--av-text);
   font-size: clamp(4.5rem, 21vw, 19rem);
   font-weight: 600;
   letter-spacing: -0.06em;
-  line-height: 0.95;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--terra);
+  opacity: 0.35;
+  pointer-events: none;
   user-select: none;
 }
 
