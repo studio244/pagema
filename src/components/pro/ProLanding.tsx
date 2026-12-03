@@ -12,6 +12,7 @@ import whatsappLead from "@/assets/whatsapp-opportunity.png";
 import heroBackground from "@/assets/pagema-services-hero-2.webp";
 import { FrequentlyAskedQuestions } from "@/components/faq/FrequentlyAskedQuestions";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { useSiteMotion } from "@/components/site/useSiteMotion";
 
 /** Only show "X professionnels déjà préinscrits" once there are at least this many. */
 const SOCIAL_PROOF_MIN = 5;
@@ -123,10 +124,11 @@ function ProHeader({
   copy: ProCopy;
   onCta: CtaHandler;
 }) {
+  useSiteMotion();
   const other = lang === "ar" ? "/annuaire-ai" : "/ar/annuaire-ai";
   const switchHref = variant === "b" ? `${other}?h=b` : other;
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur">
+    <header className="av-header">
       <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
         <a href={lang === "ar" ? "/ar" : "/"} aria-label="Page.ma" className="shrink-0">
           <img src={logoAsset} alt="Page.ma" className="h-9 sm:h-10 w-auto" />

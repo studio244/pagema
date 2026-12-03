@@ -13,12 +13,10 @@ import { crumbs, localPath, tradeHref } from "@/components/site/nav";
 import { CLEANING_COPY } from "./copy";
 import heroAsset from "@/assets/pagema-services-hero-2.webp";
 import prosAsset from "@/assets/pagema-pros-equipe.jpg";
-import step1 from "@/assets/process-step-1.png";
-import step2 from "@/assets/process-step-2.png";
-import step3 from "@/assets/process-step-3.png";
+import { StepFigure } from "@/components/site/StepFigure";
 
 const HERO_URL = heroAsset;
-const STEP_IMAGES = [step1, step2, step3];
+const STEP_FIGURES = ["describe", "call", "compare"] as const;
 
 export default function NettoyageCasablancaPage({
   lang,
@@ -155,16 +153,7 @@ function Steps() {
                 <span className="font-display text-5xl leading-none text-terra">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <div className="my-5 flex overflow-hidden border-y-2 border-paper/20 bg-white">
-                  <img
-                    src={STEP_IMAGES[index]}
-                    alt={s.alt}
-                    loading="lazy"
-                    width={768}
-                    height={768}
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
+                <StepFigure name={STEP_FIGURES[index]!} lang={lang} className="my-5" />
                 <h3 className="font-sans font-semibold text-xl mt-4">{s.t}</h3>
                 <p className="text-sm leading-relaxed text-paper/70 mt-2">{s.b}</p>
               </div>

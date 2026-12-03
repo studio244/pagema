@@ -3,6 +3,7 @@ import { ProviderAccountLink } from "@/components/provider/ProviderAccountLink";
 import { ChevronDown } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import logoAsset from "@/assets/pagema-logo.png";
+import { useSiteMotion } from "./useSiteMotion";
 import { localPath, menuGroups, siteCopy, type NavGroup } from "./nav";
 
 const linkClass =
@@ -30,6 +31,7 @@ export function SiteHeader({
   const [open, setOpen] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const desktopRef = useRef<HTMLDivElement>(null);
+  useSiteMotion();
 
   // Close the open dropdown on Escape or on a click outside it.
   useEffect(() => {
@@ -51,8 +53,8 @@ export function SiteHeader({
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur">
-      <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
+    <header className="av-header">
+      <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 py-3 lg:px-5">
         <div className="flex items-center gap-3 min-w-0">
           <a href={localPath(lang, "/")} className="shrink-0" aria-label={`Page.ma · ${c.home}`}>
             <img src={logoAsset} alt="Page.ma" className="h-9 sm:h-10 w-auto" dir="ltr" />
@@ -84,7 +86,7 @@ export function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-3">
-          <ProviderAccountLink lang={lang}/>
+          <ProviderAccountLink lang={lang} />
           <a
             href={switchHref}
             hrefLang={lang === "ar" ? "fr" : "ar"}
@@ -93,10 +95,7 @@ export function SiteHeader({
           >
             {lang === "ar" ? "Français" : "العربية"}
           </a>
-          <a
-            href={cta}
-            className="hidden md:inline-flex items-center font-mono text-xs leading-none uppercase tracking-wide border-2 border-ink px-4 py-2 lift bg-terra text-paper"
-          >
+          <a href={cta} className="av-btn av-btn-turq av-btn-sm !hidden md:!inline-flex">
             {c.reserve}
           </a>
           <button
@@ -105,7 +104,7 @@ export function SiteHeader({
             aria-expanded={menuOpen}
             aria-controls="site-menu-panel"
             aria-label={menuOpen ? c.menu.close : c.menu.open}
-            className="xl:hidden inline-flex items-center justify-center w-10 h-10 border-2 border-ink lift bg-paper"
+            className="av-round !h-10 !w-10 xl:!hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -205,7 +204,7 @@ function MobilePanel({
     <nav
       id="site-menu-panel"
       aria-label={c.menu.main}
-      className="xl:hidden border-t-2 border-ink bg-paper paper-noise max-h-[calc(100dvh-4.5rem)] overflow-y-auto"
+      className="xl:hidden border-t border-[var(--brand-line)] max-h-[calc(100dvh-7rem)] overflow-y-auto"
     >
       <div className="max-w-6xl mx-auto px-5 py-4 flex flex-col">
         <a href={localPath(lang, "/")} onClick={onNavigate} className={rowClass}>
@@ -261,11 +260,7 @@ function MobilePanel({
         >
           {lang === "ar" ? "Français" : "العربية"}
         </a>
-        <a
-          href={cta}
-          onClick={onNavigate}
-          className="mt-4 inline-flex items-center justify-center text-center font-mono text-xs leading-tight uppercase tracking-wide border-2 border-ink px-3 py-3 lift bg-terra text-paper"
-        >
+        <a href={cta} onClick={onNavigate} className="av-btn av-btn-turq mt-4">
           {c.reserve}
         </a>
       </div>

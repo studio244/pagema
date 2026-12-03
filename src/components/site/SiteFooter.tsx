@@ -2,7 +2,7 @@ import { Facebook, Instagram, Linkedin } from "lucide-react";
 import type { Lang } from "@/lib/i18n";
 import { trackSocialClick } from "@/lib/social-tracking";
 import { BrandMark, Reveal } from "@/components/brand";
-import logoAsset from "@/assets/pagema-logo.png";
+import logoAsset from "@/assets/pagema-logo-white.png";
 import { footerGroups, siteCopy } from "./nav";
 
 const SOCIALS = [
@@ -37,15 +37,12 @@ export function SiteFooter({
 }) {
   const c = siteCopy(lang).footer;
   return (
-    <footer className="relative isolate overflow-hidden border-t-2 border-ink zellige">
-      <BrandMark className="pointer-events-none absolute -right-14 -bottom-20 -z-10 h-[24rem] w-auto text-ink/[0.07]" />
-      <Reveal className="max-w-6xl mx-auto px-5 py-16 lg:py-20">
+    <footer className="av-footer">
+      <Reveal className="mx-auto max-w-[1320px] px-5 pt-14 pb-6 sm:px-8 lg:px-12 lg:pt-16">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:gap-10">
           <div className="sm:col-span-2 lg:col-span-1 lg:pe-4">
             <img src={logoAsset} alt="Page.ma" className="h-9 w-auto" dir="ltr" />
-            <p className="mt-6 max-w-prose font-semibold leading-relaxed text-ink-soft text-pretty">
-              {c.about}
-            </p>
+            <p className="mt-6 max-w-prose leading-relaxed text-white/80 text-pretty">{c.about}</p>
             <div className="mt-6 flex items-center gap-3">
               {SOCIALS.map(({ name, label, href, Icon }) => (
                 <a
@@ -55,7 +52,7 @@ export function SiteFooter({
                   rel="noopener noreferrer"
                   onClick={() => trackSocialClick(name, page)}
                   aria-label={`${c.on} ${label}`}
-                  className="inline-flex h-10 w-10 items-center justify-center border-2 border-ink text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-paper motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#184646] transition-all duration-200 hover:-translate-y-0.5 hover:bg-terra motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <Icon size={18} strokeWidth={2} />
                 </a>
@@ -65,7 +62,7 @@ export function SiteFooter({
 
           {footerGroups(lang).map((group) => (
             <nav key={group.id} aria-label={group.label}>
-              <h2 className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-terra">
+              <h2 className="flex items-center gap-2 !font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-terra">
                 <BrandMark className="h-3 w-auto shrink-0" />
                 <span>{group.label}</span>
               </h2>
@@ -77,7 +74,7 @@ export function SiteFooter({
                       <a
                         href={link.href}
                         {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                        className="inline-flex items-center text-sm font-semibold leading-snug text-ink-soft transition-colors duration-200 hover:text-ink motion-reduce:transition-none"
+                        className="inline-flex items-center text-sm leading-snug text-white/85 transition-colors duration-200 hover:text-terra motion-reduce:transition-none"
                       >
                         {link.label}
                       </a>
@@ -89,11 +86,15 @@ export function SiteFooter({
           ))}
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-6">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-ink-soft">
+        <p aria-hidden="true" className="av-wordmark" dir="ltr">
+          page.ma
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-white/65">
             © 2026 PAGE.MA ·
           </span>
-          <span className="flex items-center gap-4 font-mono text-[11px] font-semibold uppercase tracking-wide text-ink-soft">
+          <span className="flex items-center gap-4 font-mono text-[11px] font-semibold uppercase tracking-wide text-white/65">
             <span>{c.legal}</span>
             <span>
               Powered by{" "}
@@ -101,7 +102,7 @@ export function SiteFooter({
                 href="https://hoverswitch.net/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-terra underline decoration-terra/50 underline-offset-2 transition-colors duration-200 hover:text-ink motion-reduce:transition-none"
+                className="text-terra underline decoration-terra/50 underline-offset-2 transition-colors duration-200 hover:text-white motion-reduce:transition-none"
               >
                 HoverSwitch
               </a>
