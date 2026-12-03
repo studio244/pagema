@@ -1,28 +1,23 @@
 import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { FreeMonthCounter } from "@/components/FreeMonthCounter";
 import { DICTS, LangContext, useT, type Dict, type Lang } from "@/lib/i18n";
-import heroAsset from "@/assets/pagema-services-hero-2.webp";
-import prosAsset from "@/assets/pagema-pros-equipe.jpg";
 import requestIllustration from "@/assets/process-step-1.png";
 import qualifyIllustration from "@/assets/process-step-2.png";
 import quotesIllustration from "@/assets/process-step-3.png";
-import partner1 from "@/assets/partner-1.png";
-import partner2 from "@/assets/partner-2.png";
-import partner3 from "@/assets/partner-3.png";
-import partner4 from "@/assets/partner-4.png";
-import partner5 from "@/assets/partner-5.png";
 import whatsappMockup from "@/assets/whatsapp-opportunity.png";
-import { Benefit, BrandMark, Eyebrow, Reveal, WhatsAppIcon } from "@/components/brand";
+import { Benefit, Reveal, WhatsAppIcon } from "@/components/brand";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { CATEGORIES, COVERAGE_CITIES, INVESTMENT } from "@/lib/catalog";
+import { SEED_AGENCIES } from "@/lib/agencies-seed";
+import { agencyPath, agencySummary } from "@/lib/agencies";
 import { PreregistrationForm } from "./PreregistrationForm";
 import { JourneyPreviewSection } from "./JourneyPreview";
 import { FrequentlyAskedQuestions } from "@/components/faq/FrequentlyAskedQuestions";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { RichLine } from "@/components/site/RichLine";
-
-const HERO_URL = heroAsset;
+import { AGENCY_PHOTOS, CITY_TILES, HOME_MEDIA, SERVICE_CARDS } from "./media";
 
 export default function HomePage({ lang }: { lang: Lang }) {
   useEffect(() => {
@@ -42,7 +37,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <div
         id="top"
         dir={lang === "ar" ? "rtl" : "ltr"}
-        className="brand-v2 min-h-screen bg-paper text-ink font-sans"
+        className="brand-v2 home-v2 min-h-screen bg-paper text-ink font-sans"
       >
         <SiteHeader
           lang={lang}
@@ -50,133 +45,51 @@ export default function HomePage({ lang }: { lang: Lang }) {
           ctaHref="#section-prestataire"
         />
         <Hero />
+        <Categories />
+        <Coverage />
+        <Partners />
         <Promises />
         <JourneyPreviewSection onReserve={setJourneySelection} />
-        <Categories />
-        <ProSection selection={journeySelection} />
         <WhatsAppSection />
+        <ProSection selection={journeySelection} />
         <Pricing />
         <AutoPurchase />
-        <Partners />
         <ClientSection />
         <AiFeatures />
-        <Coverage />
         <FrequentlyAskedQuestions lang={lang} variant="home" />
         <SiteFooter lang={lang} page="home" />
         <WhatsAppWidget />
+        <MobileBar />
       </div>
     </LangContext.Provider>
   );
 }
 
-function ProSection({ selection }: { selection: { category: string; city: string } | null }) {
-  const { t } = useT();
+const WRAP = "mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10";
+const BOX = "mx-2.5 rounded-3xl py-14 sm:mx-4 lg:mx-10 lg:rounded-[28px] lg:py-24";
+const H2 =
+  "font-display text-[clamp(1.8rem,3.6vw,3.1rem)] leading-[1.1] tracking-tight text-balance";
+const BTN =
+  "inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[10px] border-[1.5px] px-6 py-3 text-center font-bold leading-snug transition-colors";
+const BTN_DARK = `${BTN} border-ink bg-ink text-paper hover:bg-ink/90`;
+const BTN_LINE = `${BTN} border-ink bg-paper text-ink hover:bg-paper-deep`;
+const BTN_TURQ = `${BTN} border-terra bg-terra text-ink hover:bg-terra-deep`;
+const TAG =
+  "inline-flex rounded-md bg-[var(--brand-highlight)] px-2.5 py-1 text-xs font-bold text-ink";
+
+function Arrow() {
   return (
-    <section
-      id="section-prestataire"
-      className="relative isolate overflow-hidden scroll-mt-24 bg-paper-deep"
-    >
-      <BrandMark className="pointer-events-none absolute -right-10 -bottom-16 -z-10 h-[26rem] w-auto text-terra/10" />
-      <div className="max-w-6xl mx-auto px-5 py-20 lg:py-28">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <Reveal className="order-2 lg:order-1">
-            <PreregistrationForm
-              profile="prestataire"
-              {...(selection
-                ? { defaultCity: selection.city, defaultCategory: selection.category }
-                : {})}
-            />
-          </Reveal>
-          <Reveal delay={120} className="order-1 lg:order-2">
-            <Eyebrow className="text-terra-deep mb-4">{t.pro.eyebrow}</Eyebrow>
-            <h2 className="font-display leading-[0.95] tracking-tight text-[clamp(2.4rem,6vw,4.2rem)]">
-              {t.pro.title1}
-              <br />
-              {t.pro.title2}
-            </h2>
-            <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink-soft text-pretty">
-              {t.pro.body}
-            </p>
-            <ul className="mt-8 space-y-4 max-w-prose">
-              {t.pro.benefits.map((b) => (
-                <Benefit key={b}>{b}</Benefit>
-              ))}
-            </ul>
-            <RichLine
-              parts={t.pro.more}
-              className="mt-8 max-w-prose leading-relaxed text-ink-soft"
-            />
-          </Reveal>
-        </div>
-      </div>
-    </section>
+    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 rtl:rotate-180" strokeWidth={2.6} />
   );
 }
 
-function ClientSection() {
-  const { t } = useT();
+/** Small label above a section title. */
+function Kicker({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <section
-      id="section-client"
-      className="relative isolate overflow-hidden scroll-mt-24 border-b-2 border-ink"
-    >
-      <img
-        src={prosAsset}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-      />
-      <div className="absolute inset-0 -z-10 bg-ink/85" aria-hidden="true" />
-      <div className="max-w-6xl mx-auto px-5 py-20 lg:py-28">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <Reveal className="text-paper">
-            <Eyebrow className="text-terra mb-4">{t.client.eyebrow}</Eyebrow>
-            <h2 className="font-display leading-[0.95] tracking-tight text-[clamp(2.4rem,6vw,4.2rem)]">
-              {t.client.title1}
-              <br />
-              {t.client.title2}
-            </h2>
-            <p className="mt-6 max-w-prose text-lg leading-relaxed text-paper/85 text-pretty">
-              {t.client.body}
-            </p>
-            <ul className="mt-8 space-y-4 max-w-prose">
-              {t.client.benefits.map((b) => (
-                <Benefit key={b} tone="paper">
-                  {b}
-                </Benefit>
-              ))}
-            </ul>
-            <RichLine
-              parts={t.client.browse}
-              tone="paper"
-              className="mt-8 max-w-prose leading-relaxed text-paper/85"
-            />
-            <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70">
-              {t.client.caption}
-            </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <PreregistrationForm profile="client" />
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhatsAppWidget() {
-  const { t, lang } = useT();
-  return (
-    <a
-      href={whatsappUrl(lang)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={t.whatsappWidget}
-      className="wa-widget fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
-    >
-      <WhatsAppIcon className="h-8 w-8 sm:h-9 sm:w-9" />
-    </a>
+    <p className={`flex items-center gap-3 text-sm font-bold ${dark ? "text-terra" : "text-ink"}`}>
+      <span aria-hidden="true" className="h-2.5 w-8 shrink-0 rounded-full bg-terra" />
+      <span>{children}</span>
+    </p>
   );
 }
 
@@ -184,123 +97,74 @@ function Hero() {
   const { t, lang } = useT();
 
   return (
-    <header className="relative isolate overflow-hidden border-b-2 border-ink">
-      <img
-        src={HERO_URL}
-        alt={t.hero.imgAlt}
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-        fetchPriority="high"
-      />
-      <div className="absolute inset-0 -z-10 bg-ink/75" aria-hidden="true" />
-
-      <div className="max-w-5xl mx-auto px-5 py-10 sm:py-20 lg:py-24 text-center text-paper">
-        <p className="drop mb-6">
-          <span className="inline-block border-2 border-paper bg-terra px-3 py-1.5 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-paper shadow-[4px_4px_0_var(--ink)]">
-            {t.hero.kicker}
-          </span>
-        </p>
-        <h1 className="font-display leading-[1.02] tracking-tight text-[clamp(2.2rem,5.6vw,4.4rem)] text-balance drop [animation-delay:80ms]">
+    <header className="grid items-stretch gap-8 px-5 pt-8 pb-14 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pe-0 lg:ps-[max(2.5rem,calc((100%-1240px)/2+2.5rem))] lg:pt-14 lg:pb-20">
+      <div className="flex max-w-xl flex-col items-start justify-center gap-6">
+        <div className="drop">
+          <Kicker>{t.hero.kicker}</Kicker>
+        </div>
+        <h1 className="font-display text-[clamp(2.1rem,4.2vw,3.7rem)] leading-[1.08] tracking-tight text-balance drop [animation-delay:80ms]">
           {highlightWords(t.hero.title, t.hero.titleHighlights)}
         </h1>
-        <p className="mt-6 max-w-2xl mx-auto text-lg sm:text-xl leading-relaxed text-paper text-pretty drop [animation-delay:160ms]">
+        <p className="text-lg leading-relaxed text-ink-soft text-pretty drop [animation-delay:160ms]">
           {t.hero.subtitle}
         </p>
-
-        <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 drop [animation-delay:240ms]">
-          <a
-            href={lang === "ar" ? "/ar/pro" : "#section-prestataire"}
-            className="inline-flex items-center justify-center w-full sm:w-auto bg-terra text-paper border-2 border-paper font-display text-xl leading-none tracking-tight px-8 py-4 lift"
-          >
-            {t.hero.proCta}
-          </a>
+        <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap drop [animation-delay:240ms]">
           <a
             href={lang === "ar" ? "/ar/services#demande-page" : "#section-client"}
-            className="order-first sm:order-none inline-flex items-center justify-center w-full sm:w-auto bg-paper text-ink border-2 border-paper font-display text-xl leading-none tracking-tight px-8 py-4 lift hover:bg-paper-deep"
+            className={BTN_DARK}
           >
             {t.hero.secondary}
+            <Arrow />
+          </a>
+          <a href={lang === "ar" ? "/ar/pro" : "#section-prestataire"} className={BTN_LINE}>
+            {t.hero.proCta}
           </a>
         </div>
-        {lang === "ar" && <nav aria-label="الخدمات المحلية" className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm"><a href="/ar/services" className="underline underline-offset-4">جميع مقدّمي الخدمات</a><a href="/ar/nettoyage-casablanca" className="underline underline-offset-4">التنظيف في الدار البيضاء</a></nav>}
+        {lang === "ar" && (
+          <nav aria-label="الخدمات المحلية" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <a href="/ar/services" className="underline underline-offset-4">
+              جميع مقدّمي الخدمات
+            </a>
+            <a href="/ar/nettoyage-casablanca" className="underline underline-offset-4">
+              التنظيف في الدار البيضاء
+            </a>
+          </nav>
+        )}
         <a
           href={lang === "ar" ? "/ar/pro" : "/pro"}
-          className="mt-4 inline-block text-sm text-paper underline underline-offset-4 hover:text-paper/80"
+          className="text-sm underline underline-offset-4"
         >
           {t.hero.proLink}
         </a>
-
-        <div className="mt-10 mx-auto max-w-2xl rotate-[-1deg] border-2 border-paper bg-paper text-ink p-4 sm:p-5 text-start shadow-[6px_6px_0_var(--terra)] drop [animation-delay:300ms]">
-          <span className="inline-flex items-center font-mono text-[10px] leading-none uppercase tracking-[0.18em] bg-terra text-paper px-2 py-1">
-            {t.hero.offerTag}
-          </span>
+        <div className="w-full rounded-2xl border border-[var(--brand-line)] bg-paper-deep p-5">
+          <span className={TAG}>{t.hero.offerTag}</span>
           <p className="mt-3 font-semibold leading-relaxed text-pretty">{t.hero.offer}</p>
           <FreeMonthCounter lang={lang} />
         </div>
       </div>
-    </header>
-  );
-}
-
-function Promises() {
-  const { t } = useT();
-  const images = [requestIllustration, qualifyIllustration, quotesIllustration];
-  return (
-    <section
-      id="section-processus"
-      className="scroll-mt-24 border-y-2 border-ink bg-ink text-paper"
-    >
-      <div className="max-w-6xl mx-auto px-5 py-20 lg:py-24">
-        <Reveal>
-          <Eyebrow className="text-terra mb-10">{t.promises.eyebrow}</Eyebrow>
-        </Reveal>
-        <div className="grid md:grid-cols-3 gap-6 items-stretch">
-          {t.promises.items.map((s, index) => (
-            <Reveal key={index} delay={index * 90} className="h-full">
-              <div className="lift-card lift-card-invert flex h-full flex-col border-2 border-paper/25 p-6">
-                <span className="font-display text-5xl leading-none text-terra">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="my-5 flex overflow-hidden border-y-2 border-paper/20 bg-white">
-                  <img
-                    src={images[index]}
-                    alt={s.alt}
-                    loading="lazy"
-                    width={768}
-                    height={768}
-                    className="h-auto w-full object-cover"
-                  />
-                </div>
-                <h3 className="font-sans font-semibold text-xl mt-4">{s.t}</h3>
-                <p className="text-sm leading-relaxed text-paper/70 mt-2">{s.b}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={100}>
-          <p className="mt-16 text-center font-display text-[clamp(1.8rem,4vw,3rem)] leading-tight tracking-tight text-balance">
-            {t.promises.concept}
-          </p>
-        </Reveal>
-        <div className="mt-10 grid md:grid-cols-2 gap-6">
-          {t.promises.pillars.map((p, i) => (
-            <Reveal key={p.t} delay={i * 90} className="h-full">
-              <div className="h-full border-2 border-paper/25 p-6">
-                <span className="inline-flex font-mono text-[10px] uppercase tracking-[0.18em] bg-terra text-paper px-2 py-1">
-                  {p.tag}
-                </span>
-                <h3 className="mt-4 font-display text-3xl leading-none">{p.t}</h3>
-                <p className="mt-3 text-paper/75 leading-relaxed">{p.b}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal delay={120}>
-          <p className="mt-10 mx-auto max-w-2xl text-center text-paper/80 leading-relaxed text-pretty">
-            {t.promises.trust}
-          </p>
-        </Reveal>
+      <div className="relative min-h-[300px] overflow-hidden rounded-2xl lg:min-h-[600px] lg:rounded-none lg:rounded-s-3xl">
+        <img
+          src={HOME_MEDIA.hero}
+          alt={t.hero.imgAlt}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 700 200"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-[12%] h-24 w-full rtl:-scale-x-100"
+        >
+          <path
+            d="M-10 120 C 180 40, 420 40, 710 150"
+            fill="none"
+            stroke="var(--terra)"
+            strokeWidth="16"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
-    </section>
+    </header>
   );
 }
 
@@ -309,44 +173,571 @@ const GRID_EXCLUDED = ["Publicité", INVESTMENT];
 
 function Categories() {
   const { t, lang } = useT();
+  const href = lang === "ar" ? "/ar/services" : "/services";
+  const shown = CATEGORIES.filter((c) => !GRID_EXCLUDED.includes(c));
+  const others = shown.filter((c) => !SERVICE_CARDS[c]);
   return (
-    <section className="max-w-6xl mx-auto px-5 py-20 lg:py-24">
-      <Reveal>
-        <Eyebrow className="text-terra mb-4">{t.categories.eyebrow}</Eyebrow>
-        <h2 className="font-display leading-[0.95] tracking-tight text-[clamp(2.2rem,5.5vw,3.6rem)]">
-          {t.categories.title}
-        </h2>
-        <p className="mt-4 max-w-prose text-lg text-ink-soft">{t.categories.body}</p>
-      </Reveal>
-      <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        {CATEGORIES.filter((c) => !GRID_EXCLUDED.includes(c)).map((c, i) => (
-          <Reveal key={c} delay={(i % 4) * 60} className="h-full">
-            <div className="lift-card relative h-full border-2 border-ink bg-paper-deep p-5">
-              {i < 2 && (
-                <span className="absolute -top-2.5 end-3 font-mono text-[9px] uppercase tracking-wide bg-terra text-paper px-1.5 py-0.5">
-                  {t.categories.featured}
+    <section className={`${BOX} bg-ink text-paper`}>
+      <div className={WRAP}>
+        <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+          <Kicker dark>{t.categories.eyebrow}</Kicker>
+          <h2 className={H2}>{t.categories.title}</h2>
+          <p className="text-lg text-paper/80">{t.categories.body}</p>
+        </Reveal>
+        <div className="home-rail mt-10 lg:mt-14">
+          {shown.map((c, i) => {
+            const card = SERVICE_CARDS[c];
+            if (!card) return null;
+            return (
+              <a
+                key={c}
+                href={href}
+                className="group flex flex-col overflow-hidden rounded-[18px] bg-paper text-ink"
+              >
+                <span className="flex flex-1 items-start justify-between gap-4 p-6 lg:p-7">
+                  <span className="flex flex-col items-start gap-2.5">
+                    {i < 2 && <span className={TAG}>{t.categories.featured}</span>}
+                    <span className="font-display text-2xl font-bold leading-tight">
+                      {catLabel(t, c)}
+                    </span>
+                    <span className="text-sm leading-relaxed text-ink-soft">{card.text[lang]}</span>
+                  </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink transition-colors group-hover:bg-ink group-hover:text-paper">
+                    <Arrow />
+                  </span>
                 </span>
-              )}
-              <BrandMark className="h-5 w-auto text-terra" />
-              <p className="mt-3 font-sans font-semibold text-lg leading-tight">{catLabel(t, c)}</p>
-            </div>
-          </Reveal>
-        ))}
+                <span className="block h-44 overflow-hidden lg:h-60">
+                  <img
+                    src={card.photo}
+                    alt={card.alt[lang]}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </span>
+              </a>
+            );
+          })}
+        </div>
+        <ul className="mt-8 flex flex-wrap justify-center gap-3">
+          {others.map((c) => (
+            <li key={c} className="rounded-lg border border-paper/30 px-4 py-2 text-sm">
+              {catLabel(t, c)}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex justify-center">
+          <a href={href} className={`${BTN} border-paper/60 text-paper hover:border-paper`}>
+            {t.categories.directoryCta}
+          </a>
+        </div>
       </div>
-      <a
-        href={lang === "ar" ? "/ar/services" : "/services"}
-        className="mt-8 inline-flex font-mono text-xs leading-none uppercase tracking-wide text-ink border-b-2 border-terra py-1 hover:text-terra transition-colors"
-      >
-        {t.categories.directoryCta}
-      </a>
     </section>
+  );
+}
+
+function Coverage() {
+  const { t, lang } = useT();
+  return (
+    <section
+      id="section-villes"
+      className="scroll-mt-24 py-16 lg:py-28"
+      aria-labelledby="coverage-title"
+    >
+      <div className={WRAP}>
+        <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div className="flex flex-col gap-4">
+            <Kicker>{t.coverage.eyebrow}</Kicker>
+            <h2 id="coverage-title" className={H2}>
+              25 {t.coverage.cities}
+            </h2>
+            <p className="font-bold">{t.coverage.tagline}</p>
+          </div>
+          <div className="flex flex-col items-start gap-3">
+            <h3 className="font-display text-2xl font-bold leading-tight">
+              {t.coverage.title1} {t.coverage.title2}
+            </h3>
+            <p className="leading-relaxed text-ink-soft">{t.coverage.body}</p>
+            <span className={TAG}>{t.coverage.badge}</span>
+          </div>
+        </Reveal>
+        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-7">
+          {CITY_TILES.map((tile) => (
+            <a key={tile.city} href={tile.href[lang]} className="group flex flex-col gap-2">
+              <span className="block aspect-square overflow-hidden rounded-[18px]">
+                <img
+                  src={tile.photo}
+                  alt={tile.alt[lang]}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </span>
+              <span className="mt-2 font-display text-xl font-bold leading-tight">
+                {t.cityLabels[tile.city] ?? tile.city}
+              </span>
+              <span className="text-sm text-ink-soft">{tile.caption[lang]}</span>
+            </a>
+          ))}
+          <div className="col-span-2 flex flex-col justify-between gap-6 rounded-[18px] bg-paper-deep p-6 lg:p-8">
+            <p className="font-display text-2xl font-bold leading-tight">{t.coverage.card}</p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink-soft">
+              {COVERAGE_CITIES.map((city) => (
+                <li key={city}>{t.cityLabels[city] ?? city}</li>
+              ))}
+            </ul>
+            <p className="text-sm font-bold">{t.coverage.strip}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Partners() {
+  const { t, lang } = useT();
+  const track = useRef<HTMLUListElement>(null);
+  const move = (step: number) => {
+    const el = track.current;
+    if (!el) return;
+    const width = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? el.clientWidth;
+    el.scrollBy({ left: step * (width + 24) * (lang === "ar" ? -1 : 1), behavior: "smooth" });
+  };
+  const round =
+    "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink";
+  return (
+    <section
+      id="section-partenaires"
+      className={`${BOX} scroll-mt-24 bg-paper-deep`}
+      aria-labelledby="partners-title"
+    >
+      <div className={WRAP}>
+        <Reveal className="flex flex-col items-center gap-4 text-center">
+          <Kicker>{t.partners.eyebrow}</Kicker>
+          <h2 id="partners-title" className={H2}>
+            {t.partners.title}
+          </h2>
+        </Reveal>
+        <ul ref={track} className="home-track mt-10">
+          {SEED_AGENCIES.map((agency) => (
+            <li
+              key={agency.slug}
+              className="grid overflow-hidden rounded-[20px] bg-paper md:grid-cols-[0.9fr_1.1fr]"
+            >
+              <img
+                src={AGENCY_PHOTOS[agency.slug]}
+                alt=""
+                loading="lazy"
+                className="h-48 w-full object-cover md:h-full md:min-h-[340px]"
+              />
+              <div className="flex flex-col items-start gap-4 p-6 lg:p-10">
+                {agency.logo_url && (
+                  <img
+                    src={agency.logo_url}
+                    alt={agency.name}
+                    loading="lazy"
+                    className="h-11 w-auto"
+                  />
+                )}
+                <p className="font-display text-2xl font-bold leading-tight">{agency.name}</p>
+                <p className="leading-relaxed text-ink-soft">{agencySummary(agency, lang)}</p>
+                <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-3 border-t border-[var(--brand-line)] pt-5">
+                  {agency.city && (
+                    <span className="rounded-lg border border-[var(--brand-line)] px-3 py-2 text-sm">
+                      {t.cityLabels[agency.city] ?? agency.city}
+                    </span>
+                  )}
+                  <a
+                    href={agencyPath(lang, agency.slug)}
+                    aria-label={agency.name}
+                    className="ms-auto flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper"
+                  >
+                    <Arrow />
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => move(-1)}
+            aria-label={lang === "ar" ? "الوكالة السابقة" : "Agence précédente"}
+            className={`${round} bg-paper`}
+          >
+            <ArrowLeft aria-hidden="true" className="h-5 w-5 rtl:rotate-180" />
+          </button>
+          <button
+            type="button"
+            onClick={() => move(1)}
+            aria-label={lang === "ar" ? "الوكالة التالية" : "Agence suivante"}
+            className={`${round} bg-ink text-paper`}
+          >
+            <ArrowRight aria-hidden="true" className="h-5 w-5 rtl:rotate-180" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Promises() {
+  const { t } = useT();
+  const images = [requestIllustration, qualifyIllustration, quotesIllustration];
+  return (
+    <section id="section-processus" className="scroll-mt-24 py-16 lg:py-28">
+      <div className={WRAP}>
+        <Reveal className="flex justify-center">
+          <Kicker>{t.promises.eyebrow}</Kicker>
+        </Reveal>
+        <div className="mt-10 grid gap-10 md:grid-cols-3">
+          {t.promises.items.map((s, index) => (
+            <Reveal key={index} delay={index * 90} className="flex flex-col gap-3">
+              <img
+                src={images[index]}
+                alt={s.alt}
+                loading="lazy"
+                width={768}
+                height={768}
+                className="h-auto w-full rounded-[18px] border border-[var(--brand-line)]"
+              />
+              <span className="font-display text-lg font-bold">{index + 1}.</span>
+              <h3 className="text-xl font-bold leading-snug">{s.t}</h3>
+              <p className="leading-relaxed text-ink-soft">{s.b}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={100}>
+          <p className="mx-auto mt-16 max-w-3xl text-center font-display text-[clamp(1.6rem,3vw,2.5rem)] font-bold leading-tight text-balance">
+            {t.promises.concept}
+          </p>
+        </Reveal>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {t.promises.pillars.map((p) => (
+            <div key={p.t} className="rounded-[20px] bg-paper-deep p-7">
+              <span className={TAG}>{p.tag}</span>
+              <h3 className="mt-4 font-display text-2xl leading-tight">{p.t}</h3>
+              <p className="mt-3 leading-relaxed text-ink-soft">{p.b}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mx-auto mt-10 max-w-2xl text-center leading-relaxed text-ink-soft text-pretty">
+          {t.promises.trust}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function WhatsAppSection() {
+  const { t, lang } = useT();
+  return (
+    <section
+      id="section-whatsapp"
+      className="mx-2.5 mt-16 scroll-mt-24 overflow-hidden rounded-3xl bg-ink pt-14 text-paper sm:mx-4 lg:mx-10 lg:rounded-[28px] lg:pt-0"
+    >
+      <div className={`${WRAP} grid items-center gap-10 lg:grid-cols-2`}>
+        <Reveal className="flex flex-col items-start gap-5 lg:py-20">
+          <Kicker dark>{t.whatsapp.eyebrow}</Kicker>
+          <h2 className={H2}>{t.whatsapp.title}</h2>
+          <p className="max-w-prose text-lg text-paper/80">{t.whatsapp.body}</p>
+          <ul className="space-y-3">
+            {t.whatsapp.features.map((f) => (
+              <Benefit key={f} tone="paper">
+                {f}
+              </Benefit>
+            ))}
+          </ul>
+          <a href={lang === "ar" ? "/ar/pro" : "#section-prestataire"} className={BTN_TURQ}>
+            {t.hero.proCta}
+            <Arrow />
+          </a>
+        </Reveal>
+        <div className="relative flex min-h-[380px] items-end justify-center overflow-hidden lg:min-h-[640px] lg:items-center lg:self-stretch">
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[20px] border-terra lg:h-[500px] lg:w-[500px]"
+          />
+          <img
+            src={whatsappMockup}
+            alt={`${t.whatsapp.chatName}: ${t.whatsapp.message}`}
+            width={400}
+            height={636}
+            loading="lazy"
+            className="relative h-auto w-full max-w-[260px] rounded-t-3xl lg:max-w-xs lg:rounded-3xl"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProSection({ selection }: { selection: { category: string; city: string } | null }) {
+  const { t } = useT();
+  return (
+    <section id="section-prestataire" className="scroll-mt-24 py-16 lg:py-28">
+      <div className={`${WRAP} grid items-start gap-12 lg:grid-cols-2 lg:gap-16`}>
+        <Reveal className="order-2 lg:order-1">
+          <PreregistrationForm
+            profile="prestataire"
+            {...(selection
+              ? { defaultCity: selection.city, defaultCategory: selection.category }
+              : {})}
+          />
+        </Reveal>
+        <Reveal delay={120} className="order-1 flex flex-col items-start gap-5 lg:order-2">
+          <img
+            src={HOME_MEDIA.pro}
+            alt=""
+            loading="lazy"
+            className="h-56 w-full rounded-[20px] object-cover lg:h-80"
+          />
+          <Kicker>{t.pro.eyebrow}</Kicker>
+          <h2 className={H2}>
+            {t.pro.title1}
+            <br />
+            {t.pro.title2}
+          </h2>
+          <p className="max-w-prose text-lg leading-relaxed text-ink-soft text-pretty">
+            {t.pro.body}
+          </p>
+          <ul className="max-w-prose space-y-3">
+            {t.pro.benefits.map((b) => (
+              <Benefit key={b}>{b}</Benefit>
+            ))}
+          </ul>
+          <RichLine parts={t.pro.more} className="max-w-prose leading-relaxed text-ink-soft" />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  const { t } = useT();
+  return (
+    <section id="section-tarifs" className={`${BOX} scroll-mt-24 bg-ink text-paper`}>
+      <div className={WRAP}>
+        <Reveal className="flex flex-col items-center gap-4 text-center">
+          <Kicker dark>{t.pricing.eyebrow}</Kicker>
+          <h2 className={H2}>{t.pricing.title}</h2>
+        </Reveal>
+        <div className="home-rail mt-12">
+          {t.pricing.plans.map((p, i) => {
+            const rec = i === 1;
+            return (
+              <div
+                key={p.name}
+                className={`flex flex-col gap-4 rounded-[20px] border-[3px] bg-paper p-7 text-ink lg:p-8 ${rec ? "border-terra" : "border-transparent"}`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl">{p.name}</h3>
+                  {rec && <span className={TAG}>{t.pricing.recommended}</span>}
+                </div>
+                <p className="text-sm text-ink-soft">{p.ideal}</p>
+                <p className="font-display text-5xl font-bold leading-none">
+                  <bdi dir="ltr">{p.price}</bdi>{" "}
+                  <span className="text-lg">{t.pricing.currency}</span>
+                </p>
+                <p className="text-sm text-ink-soft">{t.pricing.perMonth}</p>
+                <p className="flex items-center gap-2.5 border-t border-[var(--brand-line)] pt-4 font-bold">
+                  <Check
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-terra-deep"
+                    strokeWidth={3}
+                  />
+                  <span>
+                    <bdi dir="ltr">{p.credits}</bdi> {t.pricing.credits}
+                  </span>
+                </p>
+                <p className="text-sm text-ink-soft">{t.pricing.creditsUse}</p>
+                <a href="#section-prestataire" className={`${rec ? BTN_DARK : BTN_LINE} mt-auto`}>
+                  {t.cta}
+                </a>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-12 flex flex-col gap-6 border-t border-paper/25 pt-9 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <p className="font-display text-2xl font-bold leading-tight">{t.pricing.rulesTitle}</p>
+            <p className="mt-2 text-sm leading-relaxed text-paper/80 text-pretty">
+              {t.pricing.rulesBody}
+            </p>
+          </div>
+          <dl className="flex shrink-0 flex-wrap gap-6">
+            {t.pricing.rules.map((r) => (
+              <div key={r.k}>
+                <dt className="text-xs text-paper/70">{r.k}</dt>
+                <dd className="text-lg font-bold text-terra">{r.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AutoPurchase() {
+  const { t } = useT();
+  const a = t.autoPurchase;
+  return (
+    <section id="section-achat-auto" className="scroll-mt-24 py-16 lg:py-24">
+      <div className={WRAP}>
+        <Reveal className="flex flex-col items-start gap-4">
+          <Kicker>{a.eyebrow}</Kicker>
+          <h2 className={H2}>
+            {a.title1}
+            <br />
+            {a.title2}
+          </h2>
+          <p className="max-w-prose text-lg leading-relaxed text-ink-soft text-pretty">{a.body}</p>
+        </Reveal>
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
+          {a.steps.map((s, index) => (
+            <div key={s.t} className="flex flex-col gap-3">
+              <span aria-hidden="true" className="h-1 w-full rounded-full bg-terra" />
+              <span className="font-display text-lg font-bold">{index + 1}.</span>
+              <h3 className="text-xl font-bold">{s.t}</h3>
+              <p className="leading-relaxed text-ink-soft">{s.b}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 rounded-2xl bg-paper-deep p-6 font-semibold leading-relaxed text-pretty">
+          {a.control}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function ClientSection() {
+  const { t } = useT();
+  return (
+    <section id="section-client" className={`${BOX} scroll-mt-24 bg-paper-deep`}>
+      <div className={`${WRAP} grid items-start gap-12 lg:grid-cols-2 lg:gap-16`}>
+        <Reveal className="flex flex-col items-start gap-5">
+          <img
+            src={HOME_MEDIA.client}
+            alt=""
+            loading="lazy"
+            className="h-56 w-full rounded-[20px] object-cover lg:h-80"
+          />
+          <Kicker>{t.client.eyebrow}</Kicker>
+          <h2 className={H2}>
+            {t.client.title1}
+            <br />
+            {t.client.title2}
+          </h2>
+          <p className="max-w-prose text-lg leading-relaxed text-ink-soft text-pretty">
+            {t.client.body}
+          </p>
+          <ul className="max-w-prose space-y-3">
+            {t.client.benefits.map((b) => (
+              <Benefit key={b}>{b}</Benefit>
+            ))}
+          </ul>
+          <RichLine parts={t.client.browse} className="max-w-prose leading-relaxed text-ink-soft" />
+          <p className="text-xs text-ink-soft">{t.client.caption}</p>
+        </Reveal>
+        <Reveal delay={120}>
+          <PreregistrationForm profile="client" />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function AiFeatures() {
+  const { t } = useT();
+  return (
+    <section id="section-ia" className="scroll-mt-24 py-16 lg:py-28">
+      <div className={`${WRAP} grid items-start gap-10 lg:grid-cols-2 lg:gap-16`}>
+        <Reveal className="flex flex-col items-start gap-5">
+          <Kicker>{t.ai.eyebrow}</Kicker>
+          <h2 className={H2}>
+            {t.ai.title1}
+            <br />
+            {t.ai.title2}
+          </h2>
+          <span className={TAG}>{t.ai.badge}</span>
+          <p className="max-w-prose text-lg leading-relaxed text-ink-soft text-pretty">
+            {t.ai.body}
+          </p>
+          <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="#section-prestataire" className={BTN_DARK}>
+              {t.cta}
+            </a>
+            <a href="#section-client" className={BTN_LINE}>
+              {t.ai.ctaClient}
+            </a>
+          </div>
+        </Reveal>
+        <ol className="border-t border-[var(--brand-line)]">
+          {t.ai.features.map((f, index) => (
+            <li key={f.title} className="flex gap-4 border-b border-[var(--brand-line)] py-5">
+              <span className="text-sm text-ink-soft">{String(index + 1).padStart(2, "0")}</span>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold text-pretty">{f.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft text-pretty">{f.body}</p>
+              </div>
+              <span className="shrink-0 text-xs text-ink-soft">{t.ai.soon}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function WhatsAppWidget() {
+  const { t, lang } = useT();
+  return (
+    <div className="hidden sm:block">
+      <a
+        href={whatsappUrl(lang)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.whatsappWidget}
+        className="wa-widget fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] shadow-lg"
+      >
+        <WhatsAppIcon className="h-9 w-9" />
+      </a>
+    </div>
+  );
+}
+
+/** Thumb-reach actions on phones; replaces the floating WhatsApp button there. */
+function MobileBar() {
+  const { t, lang } = useT();
+  return (
+    <div className="sticky bottom-0 z-30 flex gap-2.5 border-t border-[var(--brand-line)] bg-paper/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
+      <a
+        href={lang === "ar" ? "/ar/services#demande-page" : "#section-client"}
+        className={`${BTN_DARK} flex-1`}
+      >
+        {t.hero.secondary}
+      </a>
+      <a
+        href={whatsappUrl(lang)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.whatsappWidget}
+        className="flex w-[52px] shrink-0 items-center justify-center rounded-[10px] bg-[#25D366]"
+      >
+        <WhatsAppIcon className="h-7 w-7" />
+      </a>
+    </div>
   );
 }
 
 function highlightWords(text: string, words: string[]) {
   return text.split(new RegExp(`(${words.join("|")})`)).map((part, i) =>
     words.includes(part) ? (
-      <span key={i} className="text-terra">
+      <span
+        key={i}
+        className="underline decoration-terra decoration-[0.16em] underline-offset-[0.12em]"
+      >
         {part}
       </span>
     ) : (
@@ -357,605 +748,4 @@ function highlightWords(text: string, words: string[]) {
 
 function catLabel(t: Dict, c: string) {
   return t.categoryLabels[c] ?? c;
-}
-
-function WhatsAppSection() {
-  const { t } = useT();
-  return (
-    <section id="section-whatsapp" className="scroll-mt-24 border-y-2 border-ink bg-ink text-paper">
-      <div className="max-w-6xl mx-auto px-5 py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
-        <Reveal>
-          <Eyebrow className="text-terra mb-4">{t.whatsapp.eyebrow}</Eyebrow>
-          <h2 className="font-display leading-[0.95] tracking-tight text-[clamp(2.2rem,5.5vw,3.6rem)]">
-            {t.whatsapp.title}
-          </h2>
-          <p className="mt-4 max-w-prose text-lg text-paper/80">{t.whatsapp.body}</p>
-          <ul className="mt-8 space-y-4">
-            {t.whatsapp.features.map((f) => (
-              <Benefit key={f} tone="paper">
-                {f}
-              </Benefit>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={120}>
-          <img
-            src={whatsappMockup}
-            alt={`${t.whatsapp.chatName}: ${t.whatsapp.message}`}
-            width={400}
-            height={636}
-            loading="lazy"
-            className="mx-auto h-auto w-full max-w-sm rounded-3xl"
-          />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Pricing() {
-  const { t } = useT();
-  return (
-    <section id="section-tarifs" className="scroll-mt-24 max-w-6xl mx-auto px-5 py-20 lg:py-28">
-      <Reveal>
-        <Eyebrow className="text-terra mb-4">{t.pricing.eyebrow}</Eyebrow>
-        <h2 className="font-display leading-[0.95] tracking-tight text-[clamp(2.2rem,5.5vw,3.6rem)]">
-          {t.pricing.title}
-        </h2>
-      </Reveal>
-      <div className="mt-12 grid md:grid-cols-3 gap-6 items-stretch">
-        {t.pricing.plans.map((p, i) => {
-          const rec = i === 1;
-          return (
-            <Reveal key={p.name} delay={i * 90} className="h-full">
-              <div
-                className={`lift-card relative flex h-full flex-col border-2 border-ink p-6 ${rec ? "bg-terra text-paper" : "bg-paper-deep"}`}
-              >
-                {rec && (
-                  <span className="absolute -top-3 start-5 font-mono text-[10px] uppercase tracking-wide border-2 border-ink bg-paper text-ink px-2 py-1">
-                    {t.pricing.recommended}
-                  </span>
-                )}
-                <h3 className="font-mono text-xs uppercase tracking-[0.2em]">{p.name}</h3>
-                <p className="mt-4 font-display text-5xl leading-none">
-                  <bdi dir="ltr">{p.price}</bdi>{" "}
-                  <span className="text-lg">{t.pricing.currency}</span>
-                </p>
-                <p
-                  className={`mt-1 font-mono text-[11px] uppercase ${rec ? "text-paper/80" : "text-ink-soft"}`}
-                >
-                  {t.pricing.perMonth}
-                </p>
-                <p className="mt-6 font-semibold text-xl">
-                  <bdi dir="ltr">{p.credits}</bdi> {t.pricing.credits}
-                </p>
-                <p className={`mt-2 text-sm ${rec ? "text-paper/85" : "text-ink-soft"}`}>
-                  {t.pricing.creditsUse}
-                </p>
-                <p className="mt-auto pt-6 font-semibold">{p.ideal}</p>
-                <a
-                  href="#section-prestataire"
-                  className={`mt-5 inline-flex items-center justify-center border-2 border-ink py-3 font-display text-lg leading-none lift ${rec ? "bg-paper text-ink" : "bg-terra text-paper"}`}
-                >
-                  {t.cta}
-                </a>
-              </div>
-            </Reveal>
-          );
-        })}
-      </div>
-      <Reveal delay={120}>
-        <div className="mt-10 border-2 border-ink bg-paper p-6 sm:flex sm:items-center sm:justify-between gap-6">
-          <div className="max-w-xl">
-            <p className="font-display text-2xl leading-tight">{t.pricing.rulesTitle}</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft text-pretty">
-              {t.pricing.rulesBody}
-            </p>
-          </div>
-          <dl className="mt-4 sm:mt-0 flex flex-wrap gap-6 shrink-0">
-            {t.pricing.rules.map((r) => (
-              <div key={r.k}>
-                <dt className="font-mono text-[10px] uppercase tracking-wide text-ink-soft">
-                  {r.k}
-                </dt>
-                <dd className="font-semibold text-lg text-terra-deep">{r.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-function AutoPurchase() {
-  const { t } = useT();
-  const a = t.autoPurchase;
-  return (
-    <section
-      id="section-achat-auto"
-      className="scroll-mt-24 border-y-2 border-ink bg-ink text-paper"
-    >
-      <div className="max-w-6xl mx-auto px-5 py-20 lg:py-24">
-        <Reveal>
-          <Eyebrow className="text-terra mb-4">{a.eyebrow}</Eyebrow>
-          <h2 className="font-display leading-[0.95] tracking-tight text-[clamp(2.2rem,5.5vw,3.6rem)]">
-            {a.title1}
-            <br />
-            {a.title2}
-          </h2>
-          <p className="mt-6 max-w-prose text-lg leading-relaxed text-paper/80 text-pretty">
-            {a.body}
-          </p>
-        </Reveal>
-        <div className="mt-12 grid md:grid-cols-3 gap-6 items-stretch">
-          {a.steps.map((s, index) => (
-            <Reveal key={s.t} delay={index * 90} className="h-full">
-              <div className="lift-card lift-card-invert flex h-full flex-col border-2 border-paper/25 p-6">
-                <span className="font-display text-5xl leading-none text-terra">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-sans font-semibold text-xl mt-5">{s.t}</h3>
-                <p className="text-sm leading-relaxed text-paper/70 mt-2">{s.b}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal delay={120}>
-          <p className="mt-10 border-2 border-paper/25 p-5 font-semibold leading-relaxed text-pretty">
-            {a.control}
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function AiFeatures() {
-  const { t } = useT();
-  return (
-    <section id="section-ia" className="scroll-mt-24 max-w-6xl mx-auto px-5 py-20 lg:py-28">
-      <Reveal className="flex items-end justify-between flex-wrap gap-4 mb-6">
-        <div>
-          <Eyebrow className="text-terra mb-4">{t.ai.eyebrow}</Eyebrow>
-          <h2 className="font-display leading-[0.95] tracking-tight text-[clamp(2.2rem,5.5vw,3.6rem)]">
-            {t.ai.title1}
-            <br />
-            {t.ai.title2}
-          </h2>
-        </div>
-        <span className="inline-flex items-center font-mono text-[10px] leading-none uppercase tracking-[0.18em] border-2 border-ink px-2.5 py-1.5 rotate-[-2deg] bg-terra text-paper">
-          {t.ai.badge}
-        </span>
-      </Reveal>
-      <Reveal delay={70}>
-        <p className="max-w-prose text-lg leading-relaxed text-ink-soft text-pretty mb-12">
-          {t.ai.body}
-        </p>
-      </Reveal>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
-        {t.ai.features.map((f, index) => (
-          <Reveal
-            key={f.title}
-            delay={(index % 3) * 75}
-            className={`h-full ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${index === 4 ? "sm:col-span-2" : ""}`}
-          >
-            <div className="lift-card flex h-full flex-col border-2 border-ink bg-paper-deep p-6">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-display text-4xl leading-none text-terra">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="inline-flex items-center font-mono text-[9px] leading-none uppercase tracking-wide border border-ink px-2 py-1">
-                  {t.ai.soon}
-                </span>
-              </div>
-              <h3 className="font-sans font-semibold text-xl mt-4 text-pretty">{f.title}</h3>
-              <p className="text-sm leading-relaxed text-ink-soft mt-2 text-pretty">{f.body}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal delay={120} className="mt-12 flex flex-col sm:flex-row gap-4">
-        <a
-          href="#section-prestataire"
-          className="inline-flex items-center justify-center w-full sm:w-auto text-center bg-terra text-paper border-2 border-ink font-display text-xl leading-none tracking-tight px-8 py-4 lift"
-        >
-          {t.cta}
-        </a>
-        <a
-          href="#section-client"
-          className="inline-flex items-center justify-center w-full sm:w-auto text-center bg-paper text-ink border-2 border-ink font-display text-xl leading-none tracking-tight px-8 py-4 lift hover:bg-paper-deep"
-        >
-          {t.ai.ctaClient}
-        </a>
-      </Reveal>
-    </section>
-  );
-}
-
-const MAP_CITIES: { name: string; x: number; y: number }[] = [
-  { name: "Tanger", x: 250, y: 10 },
-  { name: "Nador", x: 311, y: 24 },
-  { name: "Oujda", x: 333, y: 36 },
-  { name: "Fès", x: 267, y: 52 },
-  { name: "Meknès", x: 256, y: 55 },
-  { name: "Rabat", x: 228, y: 53 },
-  { name: "Casablanca", x: 212, y: 63 },
-  { name: "El Jadida", x: 192, y: 71 },
-  { name: "Béni Mellal", x: 239, y: 93 },
-  { name: "Safi", x: 177, y: 94 },
-  { name: "Marrakech", x: 203, y: 110 },
-  { name: "Agadir", x: 169, y: 139 },
-  { name: "Laâyoune", x: 92, y: 218 },
-  { name: "Dakhla", x: 34, y: 302 },
-];
-
-const MAP_VIEW = { width: 372, height: 390 };
-const LABEL_CHAR_WIDTH = 5.4;
-const LABEL_HEIGHT = 8.5;
-
-type LabelBox = { x1: number; y1: number; x2: number; y2: number };
-type PlacedLabel = {
-  name: string;
-  text: string;
-  x: number;
-  y: number;
-  anchor: "start" | "end" | "middle";
-  cityX: number;
-  cityY: number;
-  leader: boolean;
-};
-
-// Candidate slots: eight directions around the dot, at growing distances.
-const LABEL_CANDIDATES: { dx: number; dy: number; anchor: "start" | "end" | "middle" }[] = (() => {
-  const slots: { dx: number; dy: number; anchor: "start" | "end" | "middle" }[] = [];
-  for (const r of [6, 12, 20, 30, 42, 56]) {
-    slots.push({ dx: r, dy: 3, anchor: "start" });
-    slots.push({ dx: -r, dy: 3, anchor: "end" });
-    slots.push({ dx: r * 0.8, dy: -r * 0.7 - 3, anchor: "start" });
-    slots.push({ dx: -r * 0.8, dy: -r * 0.7 - 3, anchor: "end" });
-    slots.push({ dx: r * 0.8, dy: r * 0.7 + 6, anchor: "start" });
-    slots.push({ dx: -r * 0.8, dy: r * 0.7 + 6, anchor: "end" });
-    slots.push({ dx: 0, dy: -r - 4, anchor: "middle" });
-    slots.push({ dx: 0, dy: r + 9, anchor: "middle" });
-  }
-  return slots;
-})();
-
-function overlaps(a: LabelBox, b: LabelBox) {
-  return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
-}
-
-function segmentHitsBox(ax: number, ay: number, bx: number, by: number, box: LabelBox) {
-  const steps = 24;
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const x = ax + (bx - ax) * t;
-    const y = ay + (by - ay) * t;
-    if (x >= box.x1 && x <= box.x2 && y >= box.y1 && y <= box.y2) return true;
-  }
-  return false;
-}
-
-// Deterministic label layout: every city name takes the closest free slot around
-// its dot. Names never overlap each other or a dot; link lines are avoided when
-// possible, and a thin leader line ties a pushed-away name back to its dot.
-function layoutMapLabels(labelOf: (name: string) => string, charWidth: number): PlacedLabel[] {
-  const dotBoxes: LabelBox[] = MAP_CITIES.map((c) => ({
-    x1: c.x - 4,
-    y1: c.y - 4,
-    x2: c.x + 4,
-    y2: c.y + 4,
-  }));
-  const cityByName = new Map(MAP_CITIES.map((c) => [c.name, c]));
-  const linkSegments = MAP_LINKS.flatMap(([a, b]) => {
-    const from = cityByName.get(a);
-    const to = cityByName.get(b);
-    return from && to ? [[from.x, from.y, to.x, to.y] as const] : [];
-  });
-  const placedBoxes: LabelBox[] = [];
-  const placed: PlacedLabel[] = [];
-  const order = [...MAP_CITIES].sort((a, b) => labelOf(b.name).length - labelOf(a.name).length);
-
-  for (const city of order) {
-    const text = labelOf(city.name);
-    const width = text.length * charWidth;
-
-    const evaluate = (
-      candidate: (typeof LABEL_CANDIDATES)[number],
-      avoidLinks: boolean,
-    ): PlacedLabel | null => {
-      const x = city.x + candidate.dx;
-      const y = city.y + candidate.dy;
-      const x1 =
-        candidate.anchor === "start" ? x : candidate.anchor === "end" ? x - width : x - width / 2;
-      const box: LabelBox = {
-        x1: x1 - 1,
-        y1: y - LABEL_HEIGHT,
-        x2: x1 + width + 1,
-        y2: y + 2,
-      };
-      if (box.x1 < 2 || box.x2 > MAP_VIEW.width - 2 || box.y1 < 2 || box.y2 > MAP_VIEW.height - 2)
-        return null;
-      if (placedBoxes.some((b) => overlaps(box, b))) return null;
-      if (dotBoxes.some((b) => overlaps(box, b))) return null;
-      if (
-        avoidLinks &&
-        linkSegments.some(([ax, ay, bx, by]) => segmentHitsBox(ax, ay, bx, by, box))
-      )
-        return null;
-
-      placedBoxes.push(box);
-      return {
-        name: city.name,
-        text,
-        x,
-        y,
-        anchor: candidate.anchor,
-        cityX: city.x,
-        cityY: city.y,
-        leader: Math.abs(candidate.dx) > 10 || Math.abs(candidate.dy) > 12,
-      };
-    };
-
-    let chosen: PlacedLabel | null = null;
-    for (const candidate of LABEL_CANDIDATES) {
-      chosen = evaluate(candidate, true);
-      if (chosen) break;
-    }
-    if (!chosen) {
-      for (const candidate of LABEL_CANDIDATES) {
-        chosen = evaluate(candidate, false);
-        if (chosen) break;
-      }
-    }
-    if (chosen) placed.push(chosen);
-  }
-
-  return placed;
-}
-
-const MAP_LINKS: [string, string][] = [
-  ["Tanger", "Nador"],
-  ["Nador", "Oujda"],
-  ["Oujda", "Fès"],
-  ["Fès", "Meknès"],
-  ["Meknès", "Rabat"],
-  ["Tanger", "Rabat"],
-  ["Rabat", "Casablanca"],
-  ["Casablanca", "El Jadida"],
-  ["Casablanca", "Béni Mellal"],
-  ["Béni Mellal", "Marrakech"],
-  ["El Jadida", "Safi"],
-  ["Safi", "Marrakech"],
-  ["Marrakech", "Agadir"],
-  ["Agadir", "Laâyoune"],
-  ["Laâyoune", "Dakhla"],
-];
-
-// Labels are laid out per language: names and widths differ, positions stay left-to-right.
-const MAP_LABELS: Record<Lang, PlacedLabel[]> = {
-  fr: layoutMapLabels((name) => DICTS.fr.cityLabels[name] ?? name, LABEL_CHAR_WIDTH),
-  // Arabic labels have fewer but wider glyphs than the uppercase Latin ones.
-  ar: layoutMapLabels((name) => DICTS.ar.cityLabels[name] ?? name, 5.6),
-};
-
-function MoroccoNetwork() {
-  const { t, lang } = useT();
-  const byName = new Map(MAP_CITIES.map((c) => [c.name, c]));
-  return (
-    <svg
-      viewBox="0 0 372 390"
-      className="absolute inset-0 h-full w-full p-4 transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
-      role="img"
-      aria-label={t.coverage.mapAlt}
-      style={{ direction: "ltr" }}
-    >
-      <path
-        d="M10.0 366.6 L11.9 345.2 L20.1 338.6 L27.0 326.1 L25.7 317.8 L33.1 300.8 L44.9 285.4 L52.2 281.4 L57.7 267.5 L58.3 254.6 L66.0 239.6 L80.2 230.8 L93.7 206.2 L104.8 196.6 L124.7 193.8 L141.5 177.4 L152.2 170.9 L169.8 150.9 L164.6 120.7 L175.6 87.2 L189.3 70.9 L226.5 49.9 L247.5 10.0 L263.2 10.1 L276.1 20.4 L296.3 18.7 L327.7 24.3 L335.7 39.8 L337.0 54.5 L344.4 79.9 L350.0 85.1 L346.1 94.5 L318.3 98.5 L308.5 107.5 L296.4 109.6 L295.3 127.5 L270.4 137.0 L262.2 149.1 L244.7 155.6 L223.4 159.3 L189.1 177.1 L188.7 248.7 L118.8 247.6 L119.3 309.2 L99.3 311.6 L94.2 323.9 L98.2 358.7 L14.8 358.5 L10.0 366.6 Z"
-        className="fill-paper stroke-ink"
-        strokeWidth={3}
-        strokeLinejoin="round"
-      />
-      {MAP_LINKS.map(([a, b], i) => {
-        const from = byName.get(a);
-        const to = byName.get(b);
-        if (!from || !to) return null;
-        return (
-          <line
-            key={`${a}-${b}`}
-            x1={from.x}
-            y1={from.y}
-            x2={to.x}
-            y2={to.y}
-            className="net-line stroke-terra/55"
-            strokeWidth={1.2}
-            style={{ animationDelay: `${0.25 + i * 0.07}s` }}
-          />
-        );
-      })}
-      {MAP_CITIES.map((city, i) => (
-        <g key={city.name}>
-          <circle
-            cx={city.x}
-            cy={city.y}
-            r={3}
-            className="net-halo fill-terra"
-            style={{ animationDelay: `${(i % 8) * 0.32}s` }}
-          />
-          <circle
-            cx={city.x}
-            cy={city.y}
-            r={2.6}
-            className="net-dot fill-terra stroke-ink"
-            strokeWidth={1}
-            style={{ animationDelay: `${(i % 8) * 0.32}s` }}
-          />
-        </g>
-      ))}
-      {MAP_LABELS[lang].map((label, i) => (
-        <g key={`label-${label.name}`}>
-          {label.leader && (
-            <line
-              x1={label.cityX}
-              y1={label.cityY}
-              x2={
-                label.anchor === "end"
-                  ? label.x + 1
-                  : label.anchor === "start"
-                    ? label.x - 1
-                    : label.x
-              }
-              y2={label.y - 2}
-              className="net-label stroke-ink/45"
-              strokeWidth={0.7}
-              style={{ animationDelay: `${0.5 + i * 0.06}s` }}
-            />
-          )}
-          <text
-            x={label.x}
-            y={label.y}
-            textAnchor={label.anchor}
-            className="net-label fill-ink font-mono text-[8px] font-bold uppercase"
-            style={{ animationDelay: `${0.5 + i * 0.06}s` }}
-          >
-            {label.text}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-function Coverage() {
-  const { t } = useT();
-  return (
-    <section
-      id="section-villes"
-      className="scroll-mt-24 max-w-6xl mx-auto px-5 py-20 lg:py-28"
-      aria-labelledby="coverage-title"
-    >
-      <Reveal className="flex flex-col overflow-hidden border-[3px] border-ink bg-paper shadow-[10px_10px_0_var(--ink)] lg:flex-row">
-        <div className="flex flex-col border-b-[3px] border-ink lg:w-[38%] lg:border-r-[3px] lg:border-b-0">
-          <div className="border-b-[3px] border-ink bg-terra p-7 sm:p-9">
-            <Eyebrow className="mb-4 !text-[10px] font-bold text-paper">
-              {t.coverage.eyebrow}
-            </Eyebrow>
-            <h2
-              id="coverage-title"
-              className="font-display text-7xl leading-[0.82] text-paper sm:text-8xl"
-            >
-              25
-              <span className="block h-3 sm:h-5" />
-              {t.coverage.cities}
-            </h2>
-            <p className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.16em] text-paper">
-              {t.coverage.tagline}
-            </p>
-          </div>
-
-          <div className="group relative min-h-96 flex-1 overflow-hidden bg-paper-deep">
-            <MoroccoNetwork />
-            <div className="absolute right-5 bottom-5 left-5 rotate-[-1deg] border-2 border-ink bg-paper/90 p-4 shadow-[5px_5px_0_var(--terra)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none">
-              <p className="font-sans text-base font-bold leading-tight uppercase">
-                {t.coverage.card}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col">
-          <div className="border-b-[3px] border-ink p-7 sm:p-9">
-            <div className="flex flex-wrap items-start justify-between gap-5">
-              <h3 className="font-display text-4xl leading-none sm:text-5xl">
-                {t.coverage.title1}
-                <br />
-                {t.coverage.title2}
-              </h3>
-              <span className="inline-flex items-center border border-terra px-2.5 py-1.5 font-mono text-[9px] font-bold leading-none uppercase tracking-[0.16em] text-terra-deep">
-                {t.coverage.badge}
-              </span>
-            </div>
-            <p className="mt-6 max-w-prose text-base leading-relaxed text-ink-soft sm:text-lg">
-              {t.coverage.body}
-            </p>
-          </div>
-
-          <div className="grid flex-1 grid-cols-2 gap-px bg-ink sm:grid-cols-3">
-            {COVERAGE_CITIES.map((city, index) => (
-              <div
-                key={city}
-                className="group min-h-20 bg-paper p-3 transition-colors duration-200 hover:bg-ink sm:min-h-24 sm:p-4 motion-reduce:transition-none"
-              >
-                <span className="block font-mono text-[9px] font-bold text-terra transition-colors group-hover:text-paper">
-                  {String(index + 1).padStart(2, "0")} //
-                </span>
-                <span className="mt-2 block font-sans text-sm font-bold leading-tight text-ink transition-colors group-hover:text-paper sm:text-base">
-                  {t.cityLabels[city] ?? city}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-4 bg-ink px-5 py-4 text-paper">
-            <span className="h-3 w-3 shrink-0 rounded-full bg-terra" aria-hidden="true" />
-            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em]">
-              {t.coverage.strip}
-            </span>
-          </div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-const PARTNERS = [
-  { name: "Asomovit Nettoyage", url: partner1 },
-  { name: "Azur Protection", url: partner2 },
-  { name: "S4U (Safety For You)", url: partner3 },
-  { name: "Azur Facilities", url: partner4 },
-  { name: "Asomovit Sécurité Privée", url: partner5 },
-];
-
-function Partners() {
-  const { t } = useT();
-  const loop = [...PARTNERS, ...PARTNERS];
-
-  return (
-    <section
-      id="section-partenaires"
-      className="scroll-mt-24 bg-paper-deep py-14 lg:py-20"
-      aria-labelledby="partners-title"
-    >
-      <Reveal className="mx-auto max-w-6xl px-5">
-        <Eyebrow className="mb-3 text-terra">{t.partners.eyebrow}</Eyebrow>
-        <h2
-          id="partners-title"
-          className="font-display text-3xl leading-[0.95] text-ink sm:text-4xl"
-        >
-          {t.partners.title}
-        </h2>
-      </Reveal>
-
-      <Reveal delay={100} className="marquee-viewport marquee-mask mt-9 overflow-hidden">
-        <ul className="marquee-track flex items-center gap-10 sm:gap-16 lg:gap-20">
-          {loop.map((partner, index) => (
-            <li
-              key={`${partner.name}-${index}`}
-              aria-hidden={index >= PARTNERS.length ? true : undefined}
-              className="shrink-0"
-            >
-              <img
-                src={partner.url}
-                alt={index < PARTNERS.length ? partner.name : ""}
-                aria-hidden={index >= PARTNERS.length}
-                loading="lazy"
-                className="h-14 w-auto opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 sm:h-[4.5rem] lg:h-24"
-              />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </section>
-  );
 }

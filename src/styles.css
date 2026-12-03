@@ -887,3 +887,70 @@ html:lang(ar) [class*="tracking-"] {
 .brand-v2 button.font-display {
   font-family: "DejaVu Sans", "Montserrat Arabic", Arial, sans-serif;
 }
+
+/* Accueil — habillage v2 : surfaces calmes, bordures fines. Limité à .home-v2. */
+.home-v2 .border-2,
+.home-v2 .border-\[1\.5px\] {
+  border-width: 1px;
+}
+.home-v2 .border-b-2 {
+  border-bottom-width: 1px;
+}
+.home-v2 .border-t-2 {
+  border-top-width: 1px;
+}
+.home-v2 .border-ink,
+.home-v2 footer.border-t-2 {
+  border-color: var(--brand-line);
+}
+.home-v2 [class*="shadow-["],
+.home-v2 .shadow-cut {
+  box-shadow: 0 12px 30px -18px rgb(24 70 70 / 30%);
+}
+.home-v2 footer.zellige {
+  background-image: none;
+}
+.home-v2 input,
+.home-v2 select,
+.home-v2 textarea {
+  border-radius: 10px;
+}
+.home-v2 #section-faq details {
+  border-radius: 16px;
+  background: var(--paper);
+}
+/* Cartes : défilement horizontal au pouce sur mobile, grille ensuite. */
+.home-rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.home-rail > * {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .home-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    overflow: visible;
+  }
+}
+.home-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.home-track > li {
+  flex: 0 0 min(100%, 880px);
+  scroll-snap-align: start;
+}
+.home-rail::-webkit-scrollbar,
+.home-track::-webkit-scrollbar {
+  display: none;
+}
