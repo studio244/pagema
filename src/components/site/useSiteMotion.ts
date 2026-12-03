@@ -85,7 +85,12 @@ export function useSiteMotion() {
               const cards = Array.from(track.children) as HTMLElement[];
               const tabs = all("[data-hscroll-tab]", section);
               section.classList.add("is-pinned");
-              const distance = () => Math.max(0, track.offsetWidth - view.clientWidth);
+              // The track starts inside the view's side padding, so scroll past both sides of it.
+              const distance = () => {
+                const style = getComputedStyle(view);
+                const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+                return Math.max(0, track.offsetWidth + padding - view.clientWidth);
+              };
               const size = () => {
                 section.style.height = `${sticky.offsetHeight + distance()}px`;
               };
