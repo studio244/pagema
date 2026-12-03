@@ -307,7 +307,7 @@ function ProviderPreregistrationForm({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-3">
               <div>
                 <label className={labelClass} htmlFor={`${idPrefix}-city`}>
                   {f.city}
@@ -437,7 +437,7 @@ function ProviderPreregistrationForm({
             {profile === "prestataire" ? (
               <fieldset className="space-y-4">
                 <legend className={labelClass}>{f.targetingTitle}</legend>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid gap-3">
                   <div>
                     <label className={labelClass} htmlFor={`${idPrefix}-purchase`}>
                       {f.purchaseMode}

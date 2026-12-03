@@ -1696,6 +1696,20 @@ a.av-dot:hover {
 .brand-v2 :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
   border-radius: 12px;
 }
+/* The native select arrow sits against the border: draw our own, with room around it. */
+.brand-v2 select:not([multiple]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23184646' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-inline-end: 2.5rem;
+}
+[dir="rtl"] .brand-v2 select:not([multiple]),
+.brand-v2[dir="rtl"] select:not([multiple]),
+.brand-v2 [dir="rtl"] select:not([multiple]) {
+  background-position: left 1rem center;
+}
 .brand-v2 details.border-2 {
   border-radius: 18px;
 }
