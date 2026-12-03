@@ -18,7 +18,12 @@ import {
   useStartTracking,
 } from "./wizard";
 
-const REAL_ESTATE_INTENTS = ["Acheter un bien", "Vendre un bien", "Louer un bien", "Gestion locative / conciergerie"];
+const REAL_ESTATE_INTENTS = [
+  "Acheter un bien",
+  "Vendre un bien",
+  "Louer un bien",
+  "Gestion locative / conciergerie",
+];
 const INVESTMENT_INTENTS = [
   "Investir (rendement locatif)",
   "Acheter pour revendre",
@@ -66,11 +71,21 @@ export function ClientRequestForm({
     phone: "",
     email: "",
   };
-  const { values: v, set, clear } = usePersistedAnswers<Answers>(`pagema-client-request-${source ?? "home"}`, initial);
+  const {
+    values: v,
+    set,
+    clear,
+  } = usePersistedAnswers<Answers>(`pagema-client-request-${source ?? "home"}`, initial);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [sent, setSent] = useState<{ service: string; city: string; need: string; phone: string; email: string } | null>(null);
+  const [sent, setSent] = useState<{
+    service: string;
+    city: string;
+    need: string;
+    phone: string;
+    email: string;
+  } | null>(null);
   const start = useStartTracking(lang);
   const id = `client-${source ?? "home"}`.replace(/[^a-z0-9-]/gi, "-");
 
@@ -81,7 +96,9 @@ export function ClientRequestForm({
   const isInvestment = v.category === INVESTMENT;
   const isRealEstate = v.category === REAL_ESTATE || isInvestment;
   const intentOptions = isInvestment ? INVESTMENT_INTENTS : REAL_ESTATE_INTENTS;
-  const intentValue = intentOptions.includes(v.realEstateIntent) ? v.realEstateIntent : intentOptions[0]!;
+  const intentValue = intentOptions.includes(v.realEstateIntent)
+    ? v.realEstateIntent
+    : intentOptions[0]!;
   const step = Math.min(Math.max(v.step, 1), REQUEST_STEPS);
   const serviceLabel =
     v.category === OTHER ? v.otherService.trim() : (t.categoryLabels[v.category] ?? v.category);
@@ -375,7 +392,7 @@ export function ClientRequestForm({
             {step > 1 && (
               <button
                 type="button"
-                className={`${backClass} w-auto px-5`}
+                className={`${backClass} !w-auto shrink-0 !px-7 max-sm:!px-4`}
                 onClick={() => {
                   setErrors({});
                   set("step", step - 1);
@@ -384,7 +401,11 @@ export function ClientRequestForm({
                 {w.back}
               </button>
             )}
-            <button type="submit" disabled={status === "sending"} className={`${s.button} !mt-0 flex-1`}>
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className={`${s.button} !mt-0 !w-auto min-w-0 flex-1 px-5 max-sm:!px-2 max-sm:!text-base`}
+            >
               {step < REQUEST_STEPS
                 ? w.next
                 : status === "sending"

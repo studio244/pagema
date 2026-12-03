@@ -6,6 +6,7 @@ import whatsappMockup from "@/assets/whatsapp-opportunity.png";
 import { WhatsAppIcon } from "@/components/brand";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { CATEGORIES, COVERAGE_CITIES, INVESTMENT } from "@/lib/catalog";
+import { useAutoScroll } from "@/components/site/useAutoScroll";
 import { SEED_AGENCIES } from "@/lib/agencies-seed";
 import { agencyPath, agencySummary } from "@/lib/agencies";
 import { PreregistrationForm } from "./PreregistrationForm";
@@ -431,17 +432,13 @@ function AutoPurchase() {
 
 function Partners() {
   const { t, lang } = useT();
-  const track = useRef<HTMLUListElement>(null);
-  const move = (step: number) => {
-    const el = track.current;
-    if (!el) return;
-    const width = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? el.clientWidth;
-    el.scrollBy({ left: step * (width + 16) * (lang === "ar" ? -1 : 1), behavior: "smooth" });
-  };
+  const { ref, looped, move } = useAutoScroll<HTMLUListElement>(SEED_AGENCIES.length);
+  // The second set only exists in the browser, to make the automatic scroll endless.
+  const slides = looped ? [...SEED_AGENCIES, ...SEED_AGENCIES] : SEED_AGENCIES;
   return (
     <section
       id="section-partenaires"
-      className="av-panel av-section"
+      className="av-panel av-section av-partners"
       aria-labelledby="partners-title"
     >
       <div className={`${PAD} grid gap-8 lg:grid-cols-[0.34fr_0.66fr]`}>
@@ -469,42 +466,47 @@ function Partners() {
             </button>
           </div>
         </div>
-        <ul ref={track} className="av-slider" data-reveal="cards">
-          {SEED_AGENCIES.map((agency, i) => (
-            <li key={agency.slug}>
-              <div className="av-media aspect-[4/5] sm:aspect-auto">
-                <img src={AGENCY_PHOTOS[agency.slug]} alt="" loading="lazy" />
-              </div>
-              <div
-                className={`flex flex-col items-start gap-4 rounded-3xl p-6 av-tint-${(i % 3) + 1}`}
-              >
-                {agency.logo_url && (
-                  <span className="rounded-xl bg-white px-3 py-2">
-                    <img
-                      src={agency.logo_url}
-                      alt={agency.name}
-                      loading="lazy"
-                      className="h-9 w-auto"
-                    />
-                  </span>
-                )}
-                <p className="font-display text-2xl font-medium leading-tight">{agency.name}</p>
-                <p className="leading-relaxed text-ink-soft">{agencySummary(agency, lang)}</p>
-                <div className="mt-auto flex w-full items-center justify-between gap-3 pt-3">
-                  {agency.city && (
-                    <span className="av-pill">{t.cityLabels[agency.city] ?? agency.city}</span>
-                  )}
-                  <a
-                    href={agencyPath(lang, agency.slug)}
-                    aria-label={agency.name}
-                    className="av-dot av-dot-lg ms-auto"
-                  >
-                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />
-                  </a>
+        <ul ref={ref} className="av-slider" data-reveal="cards">
+          {slides.map((agency, index) => {
+            const i = index % SEED_AGENCIES.length;
+            const copy = index >= SEED_AGENCIES.length;
+            return (
+              <li key={`${agency.slug}-${copy}`} aria-hidden={copy || undefined}>
+                <div className="av-media aspect-[4/5] sm:aspect-auto">
+                  <img src={AGENCY_PHOTOS[agency.slug]} alt="" loading="lazy" />
                 </div>
-              </div>
-            </li>
-          ))}
+                <div
+                  className={`flex flex-col items-start gap-4 rounded-3xl p-6 av-tint-${(i % 3) + 1}`}
+                >
+                  {agency.logo_url && (
+                    <span className="rounded-xl bg-white px-3 py-2">
+                      <img
+                        src={agency.logo_url}
+                        alt={agency.name}
+                        loading="lazy"
+                        className="h-9 w-auto"
+                      />
+                    </span>
+                  )}
+                  <p className="font-display text-2xl font-medium leading-tight">{agency.name}</p>
+                  <p className="leading-relaxed text-ink-soft">{agencySummary(agency, lang)}</p>
+                  <div className="mt-auto flex w-full items-center justify-between gap-3 pt-3">
+                    {agency.city && (
+                      <span className="av-pill">{t.cityLabels[agency.city] ?? agency.city}</span>
+                    )}
+                    <a
+                      href={agencyPath(lang, agency.slug)}
+                      aria-label={agency.name}
+                      tabIndex={copy ? -1 : undefined}
+                      className="av-dot av-dot-lg ms-auto"
+                    >
+                      <ArrowUpRight aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />
+                    </a>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
