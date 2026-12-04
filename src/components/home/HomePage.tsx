@@ -20,6 +20,7 @@ import {
   AGENCY_PHOTO_ALTS,
   AGENCY_PHOTOS,
   CITY_TILES,
+  HERO_SRCSET,
   HOME_MEDIA,
   MEDIA_ALTS,
   SERVICE_CARDS,
@@ -110,6 +111,8 @@ function Hero() {
       <div className="absolute inset-0 -z-10 overflow-hidden" data-parallax>
         <img
           src={HOME_MEDIA.hero}
+          srcSet={HERO_SRCSET}
+          sizes="max(100vw, 150svh)"
           alt={t.hero.imgAlt}
           fetchPriority="high"
           className="h-full w-full object-cover object-[60%_20%]"
