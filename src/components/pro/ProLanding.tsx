@@ -7,12 +7,11 @@ import { PRO_COPY, type ProCopy } from "./copy";
 import { ProForm, Reassurance } from "./ProForm";
 import { type Labels } from "./places";
 import { FreeMonthCounter } from "@/components/FreeMonthCounter";
-import logoAsset from "@/assets/pagema-logo.png";
 import whatsappLead from "@/assets/whatsapp-opportunity.png";
 import heroBackground from "@/assets/pagema-services-hero-2.webp";
 import { FrequentlyAskedQuestions } from "@/components/faq/FrequentlyAskedQuestions";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { useSiteMotion } from "@/components/site/useSiteMotion";
+import { SiteHeader } from "@/components/site/SiteHeader";
 
 /** Only show "X professionnels déjà préinscrits" once there are at least this many. */
 const SOCIAL_PROOF_MIN = 5;
@@ -27,6 +26,7 @@ export default function ProLanding({ lang, variant }: { lang: Lang; variant: Her
     category: (c) => dict.categoryLabels[c] ?? c,
     city: (c) => dict.cityLabels[c] ?? c,
   };
+  const otherLang = lang === "ar" ? "/annuaire-ai" : "/ar/annuaire-ai";
   const [stats, setStats] = useState<ProLaunchStats | null>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
 
@@ -63,7 +63,12 @@ export default function ProLanding({ lang, variant }: { lang: Lang; variant: Her
       dir={lang === "ar" ? "rtl" : "ltr"}
       className="brand-v2 min-h-screen bg-paper text-ink font-sans"
     >
-      <ProHeader lang={lang} variant={variant} copy={copy} onCta={onCta} />
+      <SiteHeader
+        lang={lang}
+        switchHref={variant === "b" ? `${otherLang}?h=b` : otherLang}
+        ctaHref="#inscription"
+        onCtaClick={onCta}
+      />
       <ProHero variant={variant} stats={stats} copy={copy} onCta={onCta} />
       <ProSignup
         lang={lang}
@@ -110,52 +115,6 @@ function OfferBadge({ copy }: { copy: ProCopy }) {
       <span aria-hidden="true">·</span>
       <span className="font-semibold">{copy.offer}</span>
     </p>
-  );
-}
-
-function ProHeader({
-  lang,
-  variant,
-  copy,
-  onCta,
-}: {
-  lang: Lang;
-  variant: HeroVariant;
-  copy: ProCopy;
-  onCta: CtaHandler;
-}) {
-  useSiteMotion();
-  const other = lang === "ar" ? "/annuaire-ai" : "/ar/annuaire-ai";
-  const switchHref = variant === "b" ? `${other}?h=b` : other;
-  return (
-    <header className="av-header">
-      <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
-        <a href={lang === "ar" ? "/ar" : "/"} aria-label="Page.ma" className="shrink-0">
-          <img src={logoAsset} alt="Page.ma" className="h-9 sm:h-10 w-auto" />
-        </a>
-        <div className="flex items-center gap-3">
-          <a
-            href={lang === "ar" ? "/ar" : "/"}
-            className="hidden py-1 text-sm font-semibold text-ink-soft underline-offset-4 hover:text-ink hover:underline sm:inline"
-          >
-            {copy.home}
-          </a>
-          <a
-            href={switchHref}
-            hrefLang={lang === "ar" ? "fr" : "ar"}
-            lang={lang === "ar" ? "fr" : "ar"}
-            className="py-1 text-sm font-semibold text-ink-soft underline-offset-4 hover:text-ink hover:underline"
-          >
-            {copy.switchLabel}
-          </a>
-          <CtaButton
-            copy={copy}
-            onCta={onCta}
-            className="border-ink px-3 py-2 text-sm sm:px-5 sm:text-base"
-          />
-        </div>
-      </div>
-    </header>
   );
 }
 

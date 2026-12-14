@@ -80,8 +80,6 @@ const fr = {
       `Il reste ${FREE_MONTH_PLACES_LABEL.fr} pour cette offre, toutes villes et activités confondues.`,
   },
   finalTitle: "Vos prochains clients à Marrakech vous écrivent sur WhatsApp.",
-  switchLabel: "العربية",
-  home: "Accueil",
 };
 
 export type ProCopy = typeof fr;
@@ -145,8 +143,6 @@ const ar: ProCopy = {
     body: () => `بقيت ${FREE_MONTH_PLACES_LABEL.ar} لهذا العرض، لجميع المدن والأنشطة مجتمعة.`,
   },
   finalTitle: "زبناؤك القادمون في مراكش يراسلونك على واتساب.",
-  switchLabel: "Français",
-  home: "الرئيسية",
 };
 
 export const PRO_COPY: Record<Lang, ProCopy> = { fr, ar };

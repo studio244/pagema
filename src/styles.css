@@ -1456,9 +1456,34 @@ a.av-dot:hover {
   container-type: inline-size;
   overflow: clip;
 }
+/* Phones and tablets: the cards slide to the panel edges instead of being cut at the text margin. */
+@media (max-width: 1023.98px) {
+  .av-partners {
+    --panel-pad: 1.25rem;
+  }
+  .av-partners .av-slider {
+    margin-inline: calc(-1 * var(--panel-pad));
+    padding-inline: var(--panel-pad);
+    scroll-padding-inline: var(--panel-pad);
+    mask-image: linear-gradient(to right, transparent, #000 var(--panel-pad), #000 calc(100% - var(--panel-pad)), transparent);
+  }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .av-partners {
+    --panel-pad: 2rem;
+  }
+}
 @media (min-width: 1024px) {
   .av-partners .av-slider {
-    margin-inline-end: calc(-1 * (max(0px, (100cqw - 1320px) / 2) + 3rem));
+    --fade-to: right;
+    margin-inline: -2rem calc(-1 * (max(0px, (100cqw - 1320px) / 2) + 3rem));
+    /* Cards dissolve into the white panel next to the title instead of being cut off. */
+    padding-inline-start: 3rem;
+    scroll-padding-inline-start: 3rem;
+    mask-image: linear-gradient(to var(--fade-to), transparent, rgb(0 0 0 / 25%) 3rem, rgb(0 0 0 / 75%) 6.5rem, #000 10rem);
+  }
+  [dir="rtl"] .av-partners .av-slider {
+    --fade-to: left;
   }
 }
 

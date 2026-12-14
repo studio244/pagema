@@ -6,6 +6,8 @@ import logoAsset from "@/assets/pagema-logo.png";
 import { useSiteMotion } from "./useSiteMotion";
 import { localPath, menuGroups, siteCopy, type NavGroup } from "./nav";
 
+type CtaClick = (event: React.MouseEvent<HTMLAnchorElement>) => void;
+
 const linkClass =
   "font-mono text-xs leading-none uppercase tracking-wide text-ink-soft hover:text-ink border-b-2 border-transparent hover:border-terra py-1 transition-colors";
 
@@ -18,12 +20,15 @@ export function SiteHeader({
   lang,
   switchHref,
   ctaHref,
+  onCtaClick,
 }: {
   lang: Lang;
   /** Same page in the other language. */
   switchHref: string;
   /** Where the CTA leads; pages with their own provider form point it there. */
   ctaHref?: string;
+  /** Extra handling of CTA clicks, e.g. tracking or a smooth scroll to the form. */
+  onCtaClick?: CtaClick | undefined;
 }) {
   const c = siteCopy(lang);
   const groups = menuGroups(lang);
@@ -95,7 +100,7 @@ export function SiteHeader({
           >
             {lang === "ar" ? "Français" : "العربية"}
           </a>
-          <a href={cta} className="av-btn av-btn-turq av-btn-sm !hidden md:!inline-flex">
+          <a href={cta} onClick={onCtaClick} className="av-btn av-btn-turq av-btn-sm !hidden md:!inline-flex">
             {c.reserve}
           </a>
           <button
@@ -130,6 +135,7 @@ export function SiteHeader({
           cta={cta}
           switchHref={switchHref}
           onNavigate={() => setMenuOpen(false)}
+          onCtaClick={onCtaClick}
         />
       )}
     </header>
@@ -188,12 +194,14 @@ function MobilePanel({
   cta,
   switchHref,
   onNavigate,
+  onCtaClick,
 }: {
   lang: Lang;
   groups: NavGroup[];
   cta: string;
   switchHref: string;
   onNavigate: () => void;
+  onCtaClick: CtaClick | undefined;
 }) {
   const c = siteCopy(lang);
   const [section, setSection] = useState<string | null>(null);
@@ -260,7 +268,14 @@ function MobilePanel({
         >
           {lang === "ar" ? "Français" : "العربية"}
         </a>
-        <a href={cta} onClick={onNavigate} className="av-btn av-btn-turq mt-4">
+        <a
+          href={cta}
+          onClick={(event) => {
+            onNavigate();
+            onCtaClick?.(event);
+          }}
+          className="av-btn av-btn-turq mt-4"
+        >
           {c.reserve}
         </a>
       </div>

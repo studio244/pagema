@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { EMAIL_RE, type FieldErrors, FieldError, REQUEST_STEPS, RequestConfirmation, StepIndicator, WIZARD_COPY, usePersistedAnswers, useStartTracking } from '@/components/request/wizard';
 
 type Answers = { step: number; offering: string; city: string; need: string; name: string; phone: string; email: string };
-const selectClass = 'mt-1 h-9 w-full rounded-md border border-input bg-background px-3';
+const selectClass = 'mt-2 h-9 w-full rounded-md border border-input bg-background px-3';
 
 /**
  * Quote request in 3 steps. With detailed offerings it is saved as a pending opportunity
@@ -78,21 +78,21 @@ export function AgencyRequestForm({lang, offerings, services = [], sourceAgency,
     }
   }
 
-  return <section id={embedded?undefined:'demande-devis'} className={embedded?'text-start':'mt-10 scroll-mt-24 border-t border-ink/20 pt-8'}>
-    <h2 className="font-display text-2xl">{title ?? (ar?'طلب عرض سعر عبر Page.ma':'Demander un devis via Page.ma')}</h2>
-    <ol className="my-5 grid gap-3 text-sm text-ink-soft sm:grid-cols-4">
+  return <section id={embedded?undefined:'demande-devis'} className={embedded?'text-start':'mt-10 scroll-mt-24 border-t border-ink/20 px-5 py-8'}>
+    <h2 className="text-center font-display text-2xl">{title ?? (ar?'طلب عرض سعر عبر Page.ma':'Demander un devis via Page.ma')}</h2>
+    <ol className="mx-auto my-6 grid max-w-4xl gap-3 text-center text-sm text-ink-soft sm:grid-cols-2 lg:grid-cols-4">
       {(ar?['تصف حاجتك','يتحقق Page.ma من الطلب','اختيار مقدّمي الخدمات المتوافقين','إرسال الطلب إلى 3 منهم كحد أقصى حسب التوفّر']:['Vous décrivez votre besoin','Page.ma qualifie la demande','Sélection des prestataires compatibles','Transmission à 3 prestataires maximum, selon disponibilité']).map((s,i)=><li key={s}>{i+1}. {s}</li>)}
     </ol>
-    {status==='done' && sent ? <RequestConfirmation copy={w} summary={sent} contact={sent} className="py-4 text-ink" onReset={()=>{setSent(null);setStatus('idle');}}/> :
-    <form className="grid gap-4" noValidate onSubmit={submit} onFocusCapture={()=>start({category:v.offering||null, city:v.city||null})}>
+    {status==='done' && sent ? <RequestConfirmation copy={w} summary={sent} contact={sent} className="mx-auto max-w-2xl py-4 text-ink" onReset={()=>{setSent(null);setStatus('idle');}}/> :
+    <form className="mx-auto grid max-w-2xl gap-4" noValidate onSubmit={submit} onFocusCapture={()=>start({category:v.offering||null, city:v.city||null})}>
       <StepIndicator step={step} copy={w} className="text-ink-soft"/>
       {step===1 && <label className="text-sm">{ar?'الخدمة المطلوبة':'Prestation souhaitée'}<select value={v.offering} onChange={e=>set('offering',e.target.value)} aria-invalid={!!errors.offering} className={selectClass}>{byOffering?offerings.map(o=><option key={o.slug} value={o.slug}>{ar?o.label_ar:o.label_fr}</option>):services.filter(c=>c!==OTHER).map(c=><option key={c} value={c}>{categoryLabel(c)}</option>)}</select><FieldError id="agency-offering-err" message={errors.offering}/></label>}
       {step===2 && <label className="text-sm">{t.city}<select value={v.city} onChange={e=>set('city',e.target.value)} aria-invalid={!!errors.city} className={selectClass}><option value="" disabled>{t.cityPh}</option>{COVERAGE_CITIES.map(c=><option key={c} value={c}>{DICTS[lang].cityLabels[c]??c}</option>)}</select><FieldError id="agency-city-err" message={errors.city}/></label>}
       {step===3 && <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-sm sm:col-span-2">{ar?'تفاصيل حاجتك':'Décrivez votre besoin'}<Textarea value={v.need} onChange={e=>set('need',e.target.value)} aria-invalid={!!errors.need} maxLength={2000} rows={4}/><FieldError id="agency-need-err" message={errors.need}/></label>
-        <label className="text-sm sm:col-span-2">{t.yourName}<Input value={v.name} onChange={e=>set('name',e.target.value)} aria-invalid={!!errors.name} autoComplete="name" maxLength={120}/><FieldError id="agency-name-err" message={errors.name}/></label>
-        <label className="text-sm">{t.phone}<Input value={v.phone} onChange={e=>set('phone',e.target.value)} aria-invalid={!!errors.phone} type="tel" dir="ltr" autoComplete="tel" maxLength={40}/><FieldError id="agency-phone-err" message={errors.phone}/></label>
-        <label className="text-sm">{t.email}<Input value={v.email} onChange={e=>set('email',e.target.value)} aria-invalid={!!errors.email} type="email" dir="ltr" autoComplete="email" maxLength={160}/><FieldError id="agency-email-err" message={errors.email}/></label>
+        <label className="text-sm sm:col-span-2">{ar?'تفاصيل حاجتك':'Décrivez votre besoin'}<Textarea className="mt-2" value={v.need} onChange={e=>set('need',e.target.value)} aria-invalid={!!errors.need} maxLength={2000} rows={4}/><FieldError id="agency-need-err" message={errors.need}/></label>
+        <label className="text-sm sm:col-span-2">{t.yourName}<Input className="mt-2" value={v.name} onChange={e=>set('name',e.target.value)} aria-invalid={!!errors.name} autoComplete="name" maxLength={120}/><FieldError id="agency-name-err" message={errors.name}/></label>
+        <label className="text-sm">{t.phone}<Input className="mt-2" value={v.phone} onChange={e=>set('phone',e.target.value)} aria-invalid={!!errors.phone} type="tel" dir="ltr" autoComplete="tel" maxLength={40}/><FieldError id="agency-phone-err" message={errors.phone}/></label>
+        <label className="text-sm">{t.email}<Input className="mt-2" value={v.email} onChange={e=>set('email',e.target.value)} aria-invalid={!!errors.email} type="email" dir="ltr" autoComplete="email" maxLength={160}/><FieldError id="agency-email-err" message={errors.email}/></label>
         <div className="sm:col-span-2"><label className="flex items-start gap-2 text-sm leading-relaxed"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0" checked={consent} onChange={e=>setConsent(e.target.checked)} aria-invalid={!!errors.consent}/><span>{w.consent}</span></label><FieldError id="agency-consent-err" message={errors.consent}/></div>
       </div>}
       <div className="flex gap-3">
