@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { FreeMonthCounter } from "@/components/FreeMonthCounter";
 import { DICTS, LangContext, useT, type Dict, type Lang } from "@/lib/i18n";
-import whatsappMockup from "@/assets/whatsapp-opportunity.png";
 import { WhatsAppIcon } from "@/components/brand";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { CATEGORIES, COVERAGE_CITIES, INVESTMENT } from "@/lib/catalog";
@@ -15,14 +14,17 @@ import { FrequentlyAskedQuestions } from "@/components/faq/FrequentlyAskedQuesti
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { RichLine } from "@/components/site/RichLine";
+import { WhatsAppPhone } from "@/components/site/WhatsAppPhone";
 import { StepFigure } from "@/components/site/StepFigure";
 import {
   AGENCY_PHOTO_ALTS,
+  AGENCY_PHOTO_FOCUS,
   AGENCY_PHOTOS,
   CITY_TILES,
   HERO_SRCSET,
   HOME_MEDIA,
   MEDIA_ALTS,
+  PRO_SRCSET,
   SERVICE_CARDS,
 } from "./media";
 
@@ -181,6 +183,7 @@ function Hero() {
                   src={AGENCY_PHOTOS[a.slug]}
                   alt={AGENCY_PHOTO_ALTS[a.slug]?.[lang] ?? a.name}
                   className="h-10 w-10 rounded-full border-2 border-white/80 object-cover"
+                  style={{ objectPosition: AGENCY_PHOTO_FOCUS[a.slug] }}
                 />
               ))}
             </span>
@@ -485,6 +488,7 @@ function Partners() {
                     src={AGENCY_PHOTOS[agency.slug]}
                     alt={AGENCY_PHOTO_ALTS[agency.slug]?.[lang] ?? agency.name}
                     loading="lazy"
+                    style={{ objectPosition: AGENCY_PHOTO_FOCUS[agency.slug] }}
                   />
                 </div>
                 <div
@@ -531,13 +535,11 @@ function WhatsAppSection() {
     <section id="section-whatsapp" className="av-panel av-section av-dark">
       <div className={`${PAD} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         <div className="av-glow flex justify-center rounded-3xl px-6 py-10" data-reveal="up">
-          <img
-            src={whatsappMockup}
-            alt={`${t.whatsapp.chatName}: ${t.whatsapp.message}`}
-            width={400}
-            height={636}
-            loading="lazy"
-            className="h-auto w-full max-w-[300px] rounded-3xl"
+          <WhatsAppPhone
+            lang={lang}
+            side="start"
+            label={`${t.whatsapp.chatName}: ${t.whatsapp.message}`}
+            className="max-w-[330px]"
           />
         </div>
         <div className="flex flex-col items-start gap-5" data-reveal="up">
@@ -570,7 +572,14 @@ function ProSection({ selection }: { selection: { category: string; city: string
         </div>
         <div className="order-1 flex flex-col items-start gap-5 lg:order-2" data-reveal="up">
           <div className="av-media h-60 w-full lg:h-[26rem]" data-parallax>
-            <img src={HOME_MEDIA.pro} alt={MEDIA_ALTS.pro[lang]} loading="lazy" />
+            <img
+              src={HOME_MEDIA.pro}
+              srcSet={PRO_SRCSET}
+              sizes="(min-width: 1024px) 1100px, max(600px, 115vw)"
+              alt={MEDIA_ALTS.pro[lang]}
+              loading="lazy"
+              className="object-[40%_50%]"
+            />
           </div>
           <Chip>{t.pro.eyebrow}</Chip>
           <h2 className={H2}>
@@ -765,6 +774,8 @@ function Closing() {
       <div className="absolute inset-0 -z-10 overflow-hidden" data-parallax>
         <img
           src={HOME_MEDIA.pro}
+          srcSet={PRO_SRCSET}
+          sizes="max(1400px, 115vw)"
           alt={MEDIA_ALTS.pro[lang]}
           loading="lazy"
           className="h-full w-full object-cover"

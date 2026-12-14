@@ -15,6 +15,7 @@ import agence_azur_facilities from "@/assets/home-v2/agence-azur-facilities.webp
 import agence_asomovit_securite_privee from "@/assets/home-v2/agence-asomovit-securite-privee.webp";
 import client_besoin from "@/assets/home-v2/client-besoin.webp";
 import pro_equipe from "@/assets/home-v2/pro-equipe.webp";
+import pro_equipe_2560 from "@/assets/home-v2/pro-equipe-2560.webp";
 import type { Lang } from "@/lib/i18n";
 
 type Text = Record<Lang, string>;
@@ -23,6 +24,9 @@ export const HOME_MEDIA = { hero: hero_equipe, client: client_besoin, pro: pro_e
 
 /** The hero fills the screen: large and high-density screens take the 2560px version. */
 export const HERO_SRCSET = `${hero_equipe} 1280w, ${hero_equipe_2560} 2560w`;
+
+/** Wide team photo, always cropped: `sizes` at the call site gives its full, uncropped width. */
+export const PRO_SRCSET = `${pro_equipe} 1000w, ${pro_equipe_2560} 2560w`;
 
 /** Trades shown as photo cards; the others are listed under the cards. */
 export const SERVICE_CARDS: Record<string, { photo: string; text: Text; alt: Text }> = {
@@ -120,6 +124,17 @@ export const AGENCY_PHOTOS: Record<string, string> = {
   "s4u-safety-for-you": agence_s4u_safety_for_you,
   "azur-facilities": agence_azur_facilities,
   "asomovit-securite-privee": agence_asomovit_securite_privee,
+};
+
+/**
+ * Part of each wide agency photo kept in view when a card crops it to a portrait, so the
+ * people at work stay in the frame. Photos without an entry are centred.
+ */
+export const AGENCY_PHOTO_FOCUS: Record<string, string> = {
+  "asomovit-nettoyage": "43% 50%",
+  "s4u-safety-for-you": "86% 50%",
+  "azur-facilities": "84% 50%",
+  "asomovit-securite-privee": "29% 50%",
 };
 
 /** Image descriptions (the pictures are illustrative scenes, not a named agency's staff). */

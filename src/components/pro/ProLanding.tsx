@@ -7,10 +7,10 @@ import { PRO_COPY, type ProCopy } from "./copy";
 import { ProForm, Reassurance } from "./ProForm";
 import { type Labels } from "./places";
 import { FreeMonthCounter } from "@/components/FreeMonthCounter";
-import whatsappLead from "@/assets/whatsapp-opportunity.png";
 import heroBackground from "@/assets/pagema-services-hero-2.webp";
 import { FrequentlyAskedQuestions } from "@/components/faq/FrequentlyAskedQuestions";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { WhatsAppPhone } from "@/components/site/WhatsAppPhone";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
 /** Only show "X professionnels déjà préinscrits" once there are at least this many. */
@@ -69,7 +69,7 @@ export default function ProLanding({ lang, variant }: { lang: Lang; variant: Her
         ctaHref="#inscription"
         onCtaClick={onCta}
       />
-      <ProHero variant={variant} stats={stats} copy={copy} onCta={onCta} />
+      <ProHero lang={lang} variant={variant} stats={stats} copy={copy} onCta={onCta} />
       <ProSignup
         lang={lang}
         variant={variant}
@@ -119,11 +119,13 @@ function OfferBadge({ copy }: { copy: ProCopy }) {
 }
 
 function ProHero({
+  lang,
   variant,
   stats,
   copy,
   onCta,
 }: {
+  lang: Lang;
   variant: HeroVariant;
   stats: ProLaunchStats | null;
   copy: ProCopy;
@@ -176,13 +178,7 @@ function ProHero({
         </div>
 
         <figure className="mx-auto w-full max-w-[20rem] drop [animation-delay:200ms]">
-          <img
-            src={whatsappLead}
-            alt={copy.leadAlt}
-            width={400}
-            height={636}
-            className="h-auto w-full rounded-3xl"
-          />
+          <WhatsAppPhone lang={lang} side="end" label={copy.leadAlt} />
           <figcaption className="mt-4 text-center font-mono text-xs uppercase tracking-wide text-paper/70">
             {copy.leadCaption}
           </figcaption>
