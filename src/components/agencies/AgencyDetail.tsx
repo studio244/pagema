@@ -161,7 +161,11 @@ export default function AgencyDetail({
                       className="overflow-hidden border-2 border-ink bg-paper-deep font-medium leading-relaxed"
                     >
                       <img
-                        src={agencyOfferingImage(agency, offering)}
+                        src={agencyOfferingImage(
+                          agency,
+                          offering,
+                          offeringCatalog.find((o) => o.label_fr === offering || o.label_ar === offering)?.slug,
+                        )}
                         alt=""
                         aria-hidden="true"
                         loading="lazy"

@@ -52,6 +52,19 @@ const AGENCY_OFFERING_IMAGES: Record<string, readonly string[]> = {
   ],
 };
 
+/** Insurance offerings (slugs of the offering catalogue) that have their own photo. */
+const INSURANCE_OFFERINGS = new Set([
+  "assurance-automobile",
+  "assurance-habitation",
+  "assurance-automobile-professionnelle",
+  "assurance-flotte-automobile",
+  "assurance-accidents-du-travail",
+  "assurance-maladie-collective",
+  "assurance-multirisque-professionnelle",
+  "assurance-responsabilite-civile-exploitation",
+  "assurance-professions-liberales",
+]);
+
 export function agencyServiceImage(agency: Agency): string {
   if (agency.cover_url) return agency.cover_url;
   return (
@@ -62,7 +75,9 @@ export function agencyServiceImage(agency: Agency): string {
   );
 }
 
-export function agencyOfferingImage(agency: Agency, offering: string): string {
+/** `slug` is the offering's catalogue slug, when the offering is in the catalogue. */
+export function agencyOfferingImage(agency: Agency, offering: string, slug?: string): string {
+  if (slug && INSURANCE_OFFERINGS.has(slug)) return `/agencies/offerings/${slug}.webp`;
   if (agency.cover_url) return agency.cover_url;
   const normalized = offering
     .normalize("NFD")
