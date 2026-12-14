@@ -130,6 +130,8 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 window.gtag = window.gtag || gtag;`,
         },
+        // Contentsquare (session replay and heatmaps). Load it here only, not in GTM too.
+        { src: "https://t.contentsquare.net/uxa/d72fc52b6b05f.js", async: true },
       ],
     };
   },
